@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Settings — White Rose</title>
+<link rel="stylesheet" href="../css/core.css" />
+<link rel="stylesheet" href="../css/dash.css" />
+<link rel="icon" href="../assets/logo.png" type="image/png" />
+</head>
+<body class="dash">
+<div class="dash-layout">
+
+<!-- ========== SIDEBAR ========== -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <img src="../assets/logo.png" alt="White Rose" />
+    <span data-en="White Rose" data-ar="وايت روز">White Rose</span>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label" data-en="Overview" data-ar="نظرة عامة">Overview</div>
+    <a href="index.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</span>
+    </a>
+    <a href="activity.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span data-en="Activity" data-ar="النشاط">Activity</span>
+    </a>
+    <a href="notifications.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span data-en="Notifications" data-ar="الإشعارات">Notifications</span>
+    </a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label" data-en="Workspace" data-ar="مساحة العمل">Workspace</div>
+    <a href="projects.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span data-en="Projects" data-ar="المشاريع">Projects</span>
+    </a>
+    <a href="tasks.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span data-en="Tasks" data-ar="المهام">Tasks</span>
+    </a>
+    <a href="customers.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span data-en="Customers" data-ar="العملاء">Customers</span>
+    </a>
+    <a href="team.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span data-en="Team" data-ar="الفريق">Team</span>
+    </a>
+    <a href="messages.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span data-en="Messages" data-ar="الرسائل">Messages</span>
+    </a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label" data-en="Finance" data-ar="المالية">Finance</div>
+    <a href="finance.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span data-en="Finance" data-ar="المالية">Finance</span>
+    </a>
+    <a href="invoices.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span data-en="Invoices" data-ar="الفواتير">Invoices</span>
+    </a>
+    <a href="reports.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span data-en="Reports" data-ar="التقارير">Reports</span>
+    </a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label" data-en="Assets" data-ar="الأصول">Assets</div>
+    <a href="files.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+      <span data-en="Files" data-ar="الملفات">Files</span>
+    </a>
+    <a href="portfolio.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <span data-en="Portfolio CMS" data-ar="إدارة المعرض">Portfolio CMS</span>
+    </a>
+    <a href="calendar.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span data-en="Calendar" data-ar="التقويم">Calendar</span>
+    </a>
+  </div>
+
+  <div class="sidebar-footer">
+    <a href="settings.html" class="sidebar-link active">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span data-en="Settings" data-ar="الإعدادات">Settings</span>
+    </a>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">A</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name" data-en="Admin" data-ar="المسؤول">Admin</div>
+        <div class="sidebar-user-role" data-en="Studio Owner" data-ar="مالك الاستوديو">Studio Owner</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ========== MAIN ========== -->
+<main class="dash-main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-sidebar-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="topbar-title" data-en="Settings" data-ar="الإعدادات">Settings</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="topbar-btn lang-toggle" title="Toggle language">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </button>
+      <a href="../index.html" class="topbar-btn" title="View Site">
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="dash-content">
+
+    <div style="margin-bottom:var(--space-6)">
+      <h1 class="dash-page-title" data-en="Settings" data-ar="الإعدادات">Settings</h1>
+      <p class="dash-page-desc" data-en="Manage your studio profile, preferences, and account settings." data-ar="أدِر ملف الاستوديو وتفضيلاتك وإعدادات الحساب.">Manage your studio profile, preferences, and account settings.</p>
+    </div>
+
+    <!-- Settings Navigation -->
+    <div class="tabs" style="margin-bottom:var(--space-6)">
+      <button class="tab active" data-tab="profile" data-en="Profile" data-ar="الملف الشخصي">Profile</button>
+      <button class="tab" data-tab="studio" data-en="Studio" data-ar="الاستوديو">Studio</button>
+      <button class="tab" data-tab="notifications-pref" data-en="Notifications" data-ar="الإشعارات">Notifications</button>
+      <button class="tab" data-tab="appearance" data-en="Appearance" data-ar="المظهر">Appearance</button>
+      <button class="tab" data-tab="security" data-en="Security" data-ar="الأمان">Security</button>
+      <button class="tab" data-tab="billing" data-en="Billing" data-ar="الفوترة">Billing</button>
+    </div>
+
+    <!-- ===== PROFILE SECTION ===== -->
+    <div class="tab-panel active" data-panel="profile">
+
+      <!-- Avatar -->
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" data-en="Profile Photo" data-ar="صورة الملف الشخصي">Profile Photo</h3>
+        </div>
+        <div style="display:flex;align-items:center;gap:var(--space-4)">
+          <div style="width:72px;height:72px;border-radius:50%;background:var(--dash-border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:600;color:var(--dash-text-secondary)">A</div>
+          <div>
+            <button class="btn-secondary" style="margin-bottom:var(--space-2)">
+              <span data-en="Upload Photo" data-ar="رفع صورة">Upload Photo</span>
+            </button>
+            <p style="font-size:0.75rem;opacity:0.4;margin:0" data-en="JPG, PNG or WebP. Max 2MB." data-ar="JPG أو PNG أو WebP. الحد الأقصى 2 ميغابايت.">JPG, PNG or WebP. Max 2MB.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Info -->
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" data-en="Personal Information" data-ar="المعلومات الشخصية">Personal Information</h3>
+        </div>
+        <div class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+          <div class="form-group">
+            <label class="form-label" data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
+            <input type="text" class="form-input" placeholder="" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-en="Display Name" data-ar="الاسم المعروض">Display Name</label>
+            <input type="text" class="form-input" value="Admin" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-en="Email" data-ar="البريد الإلكتروني">Email</label>
+            <input type="email" class="form-input" placeholder="" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-en="Phone" data-ar="الهاتف">Phone</label>
+            <input type="tel" class="form-input" placeholder="+966" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:var(--space-4)">
+          <label class="form-label" data-en="Bio" data-ar="النبذة">Bio</label>
+          <textarea class="form-input" rows="3" placeholder=""></textarea>
+        </div>
+        <div style="margin-top:var(--space-4);display:flex;justify-content:flex-end">
+          <button class="btn-primary">
+            <span data-en="Save Changes" data-ar="حفظ التغييرات">Save Changes</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== STUDIO SECTION ===== -->
+    <div class="tab-panel" data-panel="studio">
+
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" data-en="Studio Identity" data-ar="هوية الاستوديو">Studio Identity</h3>
+        </div>
+        <div class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+          <div class="form-group">
+            <label class="form-label" data-en="Studio Name (EN)" data-ar="اسم الاستوديو (إنجليزي)">Studio Name (EN)</label>
+            <input type="text" class="form-input" value="White Rose" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-en="Studio Name (AR)" data-ar="اسم الاستوديو (عربي)">Studio Name (AR)</label>
+            <input type="text" class="form-input" value="وايت روز" dir="rtl" />
+          </div>
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label" data-en="Tagline" data-ar="الشعار">Tagline</label>
+            <input type="text" class="form-input" placeholder="" />
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" data-en="Studio Logo" data-ar="شعار الاستوديو">Studio Logo</h3>
+        </div>
+        <div style="display:flex;gap:var(--space-5);flex-wrap:wrap">
+          <div style="text-align:center">
+            <div style="width:120px;height:120px;border:1px dashed var(--dash-border);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-2)">
+              <img src="../assets/logo.png" alt="Logo" style="max-width:80px;max-height:80px" />
+            </div>
+            <span style="font-size:0.75rem;opacity:0.5" data-en="Mark" data-ar="الرمز">Mark</span>
+          </div>
+          <div style="text-align:center">
+            <div style="width:200px;height:120px;border:1px dashed var(--dash-border);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-2)">
+              <img src="../assets/wordmark.png" alt="Wordmark" style="max-width:160px;max-height:80px" />
+            </div>
+            <span style="font-size:0.75rem;opacity:0.5" data-en="Wordmark" data-ar="العلامة النصية">Wordmark</span>
+          </div>
+        </div>
+        <button class="btn-secondary" style="margin-top:var(--space-4)">
+          <span data-en="Replace Logo" data-ar="استبدال الشعار">Replace Logo</span>
+        </button>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" data-en="Contact & Location" data-ar="التواصل والموقع">Contact & Location</h3>
+        </div>
+        <div class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+          <div class="form-group">
+            <label class="form-label" data-en="Business Email" data-ar="البريد الإلكتروني التجاري">Business Email</label>
+            <input type="email" class="form-input" placeholder="" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-en="Phone" data-ar="الهاتف">Phone</label>
+            <input type="tel" class="form-input" placeholder="+966" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-en="City" data-ar="المدينة">City</label>
+            <input type="text" class="form-input" placeholder="" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-en="Country" data-ar="الدولة">Country</label>
+            <input type="text" class="form-input" value="Saudi Arabia" />
+          </div>
+        </div>
+        <div style="margin-top:var(--space-4);display:flex;justify-content:flex-end">
+          <button class="btn-primary">
+            <span data-en="Save Changes" data-ar="حفظ التغييرات">Save Changes</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== NOTIFICATIONS PREFERENCES ===== -->
+    <div class="tab-panel" data-panel="notifications-pref">
+
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" data-en="Email Notifications" data-ar="إشعارات البريد الإلكتروني">Email Notifications</h3>
+          <p style="font-size:0.8125rem;opacity:0.5;margin:var(--space-1) 0 0" data-en="Choose which updates you receive via email." data-ar="اختر التحديثات التي تتلقاها عبر البريد الإلكتروني.">Choose which updates you receive via email.</p>
+        </div>
+        <div class="settings-toggles" style="display:flex;flex-direction:column;gap:var(--space-4)">
+          <div class="settings-toggle-row" style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="settings-toggle-label" data-en="Project Updates" data-ar="تحديثات المشاريع">Project Updates</div>
+              <div class="settings-toggle-desc" style="font-size:0.75rem;opacity:0.4" data-en="New projects, status changes, and comments" data-ar="مشاريع جديدة، تغييرات الحالة، والتعليقات">New projects, status changes, and comments</div>
+            </div>
+            <label class="toggle"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="settings-toggle-row" style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="settings-toggle-label" data-en="Task Assignments" data-ar="تعيينات المهام">Task Assignments</div>
+              <div class="settings-toggle-desc" style="font-size:0.75rem;opacity:0.4" data-en="When tasks are assigned to you or your team" data-ar="عند تعيين مهام لك أو لفريقك">When tasks are assigned to you or your team</div>
+            </div>
+            <label class="toggle"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="settings-toggle-row" style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="settings-toggle-label" data-en="Invoice Activity" data-ar="نشاط الفواتير">Invoice Activity</div>
+              <div class="settings-toggle-desc" style="font-size:0.75rem;opacity:0.4" data-en="Payment received, overdue reminders" data-ar="دفعات مستلمة، تذكيرات التأخر">Payment received, overdue reminders</div>
+            </div>
+            <label class="toggle"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="settings-toggle-row" style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="settings-toggle-label" data-en="New Messages" data-ar="رسائل جديدة">New Messages</div>
+              <div class="settings-toggle-desc" style="font-size:0.75rem;opacity:0.4" data-en="Direct messages from clients or team" data-ar="رسائل مباشرة من العملاء أو الفريق">Direct messages from clients or team</div>
+            </div>
+            <label class="toggle"><input type="checkbox" /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="settings-toggle-row" style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="settings-toggle-label" data-en="Weekly Digest" data-ar="الملخص الأسبوعي">Weekly Digest</div>
+              <div class="settings-toggle-desc" style="font-size:0.75rem;opacity:0.4" data-en="Summary of studio activity every Monday" data-ar="ملخص نشاط الاستوديو كل يوم اثنين">Summary of studio activity every Monday</div>
+            </div>
+            <label class="toggle"><input type="checkbox" /><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== APPEARANCE ===== -->
+    <div class="tab-panel" data-panel="appearance">
+
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" data-en="Theme" data-ar="المظهر">Theme</h3>
+        </div>
+        <div style="display:flex;gap:var(--space-4);flex-wrap:wrap">
+          <label style="cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:var(--space-2)">
+            <div style="width:120px;height:80px;border-radius:8px;background:#0A0A0A;border:2px solid var(--dash-accent, #fff);display:flex;align-items:flex-end;padding:8px">
+              <div style="display:flex;gap:4px;width:100%">
+                <div style="flex:1;height:16px;border-radius:3px;background:#1a1a1a"></div>
+                <div style="flex:2;height:16px;border-radius:3px;background:#1a1a1a"></div>
+              </div>
+            </div>
+            <span style="font-size:0.75rem" data-en="Dark" data-ar="داكن">Dark</span>
+          </label>
+          <label style="cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:var(--space-2)">
+            <div style="width:120px;height:80px;border-radius:8px;background:#FAFAFA;border:2px solid transparent;display:flex;align-items:flex-end;padding:8px">
+              <div style="display:flex;gap:4px;width:100%">
+                <div style="flex:1;height:16px;border-radius:3px;background:#e8e5e0"></div>
+                <div style="flex:2;height:16px;border-radius:3px;background:#e8e5e0"></div>
+              </div>
+            </div>
+            <span style="font-size:0.75rem" data-en="Light" data-ar="فاتح">Light</span>
+          </label>
+          <label style="cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:var(--space-2)">
+            <div style="width:120px;height:80px;border-radius:8px;background:linear-gradient(135deg,#0A0A0A 50%,#FAFAFA 50%);border:2px solid transparent;display:flex;align-items:flex-end;padding:8px">
+              <div style="display:flex;gap:4px;width:100%">
+                <div style="flex:1;height:16px;border-radius:3px;background:rgba(128,128,128,0.3)"></div>
+                <div style="flex:2;height:16px;border-radius:3px;background:rgba(128,128,128,0.3)"></div>
+              </div>
+            </div>
+            <span style="font-size:0.75rem" data-en="System" data-ar="النظام">System</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" data-en="Language" data-ar="اللغة">Language</h3>
+        </div>
+        <div class="form-group" style="max-width:300px">
+          <select class="form-input">
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" data-en="Date & Currency" data-ar="التاريخ والعملة">Date & Currency</h3>
+        </div>
+        <div class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+          <div class="form-group">
+            <label class="form-label" data-en="Date Format" data-ar="صيغة التاريخ">Date Format</label>
+            <select class="form-input">
+              <option>DD/MM/YYYY</option>
+              <option>MM/DD/YYYY</option>
+              <option>YYYY-MM-DD</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-en="Currency" data-ar="العملة">Currency</label>
+            <select class="form-input">
+              <option value="SAR">SAR — Saudi Riyal</option>
+              <option value="USD">USD — US Dollar</option>
+              <option value="EUR">EUR — Euro</option>
+              <option value="GBP">GBP — British Pound</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:var(--space-4);display:flex;justify-content:flex-end">
+          <button class="btn-primary">
+            <span data-en="Save Changes" data-ar="حفظ التغييرات">Save Changes</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== SECURITY ===== -->
+    <div class="tab-panel" data-panel="security">
+
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" data-en="Change Password" data-ar="تغيير كلمة المرور">Change Password</h3>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-4);max-width:400px">
+          <div class="form-group">
+            <label class="form-label" data-en="Current Password" data-ar="كلمة المرور الحالية">Current Password</label>
+            <input type="password" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-en="New Password" data-ar="كلمة المرور الجديدة">New Password</label>
+            <input type="password" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-en="Confirm New Password" data-ar="تأكيد كلمة المرور الجديدة">Confirm New Password</label>
+            <input type="password" class="form-input" />
+          </div>
+          <div style="display:flex;justify-content:flex-end">
+            <button class="btn-primary">
+              <span data-en="Update Password" data-ar="تحديث كلمة المرور">Update Password</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" data-en="Two-Factor Authentication" data-ar="المصادقة الثنائية">Two-Factor Authentication</h3>
+          <p style="font-size:0.8125rem;opacity:0.5;margin:var(--space-1) 0 0" data-en="Add an extra layer of security to your account." data-ar="أضف طبقة حماية إضافية لحسابك.">Add an extra layer of security to your account.</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--space-3) var(--space-4);background:var(--dash-surface);border-radius:8px;border:1px solid var(--dash-border)">
+          <div style="display:flex;align-items:center;gap:var(--space-3)">
+            <svg viewBox="0 0 24 24" style="width:20px;height:20px;opacity:0.5;stroke:currentColor;fill:none;stroke-width:2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div>
+              <div style="font-size:0.875rem" data-en="2FA is not enabled" data-ar="المصادقة الثنائية غير مفعلة">2FA is not enabled</div>
+              <div style="font-size:0.75rem;opacity:0.4" data-en="Recommended for account security" data-ar="يُنصح بها لأمان الحساب">Recommended for account security</div>
+            </div>
+          </div>
+          <button class="btn-secondary">
+            <span data-en="Enable" data-ar="تفعيل">Enable</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" data-en="Active Sessions" data-ar="الجلسات النشطة">Active Sessions</h3>
+        </div>
+        <div style="padding:var(--space-3) var(--space-4);background:var(--dash-surface);border-radius:8px;border:1px solid var(--dash-border);display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:var(--space-3)">
+            <svg viewBox="0 0 24 24" style="width:20px;height:20px;opacity:0.5;stroke:currentColor;fill:none;stroke-width:2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <div>
+              <div style="font-size:0.875rem" data-en="Current Session" data-ar="الجلسة الحالية">Current Session</div>
+              <div style="font-size:0.75rem;opacity:0.4" data-en="Active now" data-ar="نشطة الآن">Active now</div>
+            </div>
+          </div>
+          <span class="badge" style="background:rgba(255,255,255,0.08);color:var(--dash-text-secondary);font-size:0.6875rem" data-en="This device" data-ar="هذا الجهاز">This device</span>
+        </div>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="settings-group" style="border-color:rgba(180,40,40,0.3)">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" style="color:#c44" data-en="Danger Zone" data-ar="منطقة الخطر">Danger Zone</h3>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-3)">
+          <div>
+            <div style="font-size:0.875rem" data-en="Delete Account" data-ar="حذف الحساب">Delete Account</div>
+            <div style="font-size:0.75rem;opacity:0.4" data-en="Permanently delete your account and all data. This cannot be undone." data-ar="حذف حسابك وجميع البيانات نهائياً. لا يمكن التراجع عن هذا الإجراء.">Permanently delete your account and all data. This cannot be undone.</div>
+          </div>
+          <button class="btn-secondary" style="border-color:rgba(180,40,40,0.4);color:#c44">
+            <span data-en="Delete Account" data-ar="حذف الحساب">Delete Account</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== BILLING ===== -->
+    <div class="tab-panel" data-panel="billing">
+
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" data-en="Current Plan" data-ar="الخطة الحالية">Current Plan</h3>
+        </div>
+        <div style="padding:var(--space-4);background:var(--dash-surface);border-radius:8px;border:1px solid var(--dash-border)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)">
+            <div>
+              <span style="font-size:1.125rem;font-weight:600" data-en="Studio" data-ar="استوديو">Studio</span>
+              <span class="badge" style="margin-inline-start:var(--space-2);background:rgba(255,255,255,0.08);font-size:0.6875rem" data-en="Self-Hosted" data-ar="استضافة ذاتية">Self-Hosted</span>
+            </div>
+          </div>
+          <p style="font-size:0.8125rem;opacity:0.5;margin:0" data-en="You are running White Rose Studio on your own infrastructure. No subscription fees apply." data-ar="أنت تشغّل وايت روز ستوديو على بنيتك التحتية الخاصة. لا توجد رسوم اشتراك.">You are running White Rose Studio on your own infrastructure. No subscription fees apply.</p>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-header">
+          <h3 class="settings-group-title" data-en="Invoice Details" data-ar="بيانات الفواتير">Invoice Details</h3>
+          <p style="font-size:0.8125rem;opacity:0.5;margin:var(--space-1) 0 0" data-en="Information displayed on invoices sent to clients." data-ar="المعلومات المعروضة على الفواتير المرسلة للعملاء.">Information displayed on invoices sent to clients.</p>
+        </div>
+        <div class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+          <div class="form-group">
+            <label class="form-label" data-en="Business Name" data-ar="اسم النشاط التجاري">Business Name</label>
+            <input type="text" class="form-input" placeholder="" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-en="Tax ID / VAT" data-ar="الرقم الضريبي">Tax ID / VAT</label>
+            <input type="text" class="form-input" placeholder="" />
+          </div>
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label" data-en="Address" data-ar="العنوان">Address</label>
+            <textarea class="form-input" rows="2" placeholder=""></textarea>
+          </div>
+        </div>
+        <div style="margin-top:var(--space-4);display:flex;justify-content:flex-end">
+          <button class="btn-primary">
+            <span data-en="Save Changes" data-ar="حفظ التغييرات">Save Changes</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</main>
+
+</div>
+<script src="../js/dash.js"></script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Client Portal — White Rose</title>
+<link rel="stylesheet" href="css/core.css" />
+<link rel="icon" href="assets/logo.png" type="image/png" />
+<style>
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    overflow: hidden;
+    height: 100vh;
+  }
+  .login-wrap {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+  }
+  @media (max-width: 880px) {
+    .login-wrap { grid-template-columns: 1fr; }
+  }
+
+  /* Left: visual */
+  .login-art {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(255,255,255,0.03) 0%, transparent 40%),
+      var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--gutter);
+  }
+  .login-art video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+    filter: grayscale(1);
+  }
+  .login-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, transparent 40%, var(--ink) 100%);
+  }
+  .login-quote {
+    position: relative;
+    z-index: 2;
+    max-width: 540px;
+    padding: 60px;
+  }
+  .login-quote .eyebrow {
+    color: rgba(250,250,250,0.5);
+    margin-bottom: 30px;
+    display: block;
+  }
+  .login-quote h2 {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin-bottom: 30px;
+  }
+  [dir="rtl"] .login-quote h2 {
+    font-family: var(--f-arabic);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .login-quote cite {
+    font-family: var(--f-mono);
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(250,250,250,0.5);
+  }
+  [dir="rtl"] .login-quote cite { font-family: var(--f-arabic); letter-spacing: 0; text-transform: none; }
+
+  .login-bottom-meta {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    right: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    z-index: 2;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(250,250,250,0.4);
+  }
+  [dir="rtl"] .login-bottom-meta { font-family: var(--f-arabic); letter-spacing: 0; text-transform: none; }
+
+  /* Right: form */
+  .login-form-side {
+    background: var(--ink-2);
+    display: flex;
+    flex-direction: column;
+    padding: var(--gutter);
+    position: relative;
+  }
+  .login-form-side .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .login-form-side .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--paper);
+    font-family: var(--f-display);
+    font-size: 18px;
+  }
+  .login-form-side .brand-mark {
+    width: 32px; height: 32px;
+  }
+  .login-form-side .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+  [dir="rtl"] .login-form-side .brand-text { font-family: var(--f-arabic); font-weight: 600; }
+
+  .login-form-side .lang-toggle {
+    color: var(--paper);
+    border-color: rgba(250,250,250,0.18);
+  }
+  .login-form-side .lang-toggle:hover { border-color: var(--paper); }
+
+  .login-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 420px;
+    width: 100%;
+    margin: 60px auto;
+  }
+  .login-form .n {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: rgba(250,250,250,0.5);
+    margin-bottom: 20px;
+  }
+  [dir="rtl"] .login-form .n { font-family: var(--f-arabic); letter-spacing: 0; font-size: 13px; }
+  .login-form h1 {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(40px, 4vw, 56px);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    color: var(--paper);
+    margin-bottom: 14px;
+  }
+  .login-form h1 em { font-style: italic; }
+  [dir="rtl"] .login-form h1 { font-family: var(--f-arabic); font-weight: 400; line-height: 1.1; }
+  .login-form p.sub {
+    font-size: 14px;
+    color: rgba(250,250,250,0.55);
+    margin-bottom: 50px;
+  }
+  [dir="rtl"] .login-form p.sub { font-size: 15px; line-height: 1.7; }
+
+  .lf {
+    border-bottom: 1px solid rgba(250,250,250,0.12);
+    padding: 18px 0;
+    position: relative;
+    transition: border-color 0.3s var(--ease-out);
+  }
+  .lf:focus-within { border-bottom-color: var(--paper); }
+  .lf label {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(250,250,250,0.5);
+    margin-bottom: 10px;
+  }
+  [dir="rtl"] .lf label { font-family: var(--f-arabic); letter-spacing: 0; text-transform: none; font-size: 12px; }
+  .lf input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--paper);
+    font-size: 16px;
+    outline: none;
+    font-family: var(--f-body);
+  }
+  .lf input::placeholder { color: rgba(250,250,250,0.3); }
+  [dir="rtl"] .lf input { font-family: var(--f-arabic); }
+
+  .login-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 40px;
+    font-size: 13px;
+  }
+  .login-row label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(250,250,250,0.6);
+    cursor: pointer;
+  }
+  .login-row input[type="checkbox"] {
+    appearance: none;
+    width: 16px; height: 16px;
+    border: 1px solid rgba(250,250,250,0.3);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-out);
+    position: relative;
+  }
+  .login-row input[type="checkbox"]:checked {
+    background: var(--paper);
+    border-color: var(--paper);
+  }
+  .login-row input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: bold;
+  }
+  .login-row a {
+    color: var(--paper);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(250,250,250,0.3);
+    transition: text-decoration-color 0.3s;
+  }
+  .login-row a:hover { text-decoration-color: var(--paper); }
+  [dir="rtl"] .login-row { font-size: 14px; }
+
+  .login-submit {
+    width: 100%;
+    padding: 18px 24px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .login-submit:hover { background: var(--bone); transform: translateY(-1px); }
+  [dir="rtl"] .login-submit { font-family: var(--f-arabic); font-size: 15px; }
+
+  .login-form .fineprint {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(250,250,250,0.1);
+    font-size: 12px;
+    color: rgba(250,250,250,0.4);
+    line-height: 1.6;
+  }
+  [dir="rtl"] .login-form .fineprint { font-size: 13px; line-height: 1.8; }
+
+  .login-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(250,250,250,0.4);
+  }
+  [dir="rtl"] .login-bottom { font-family: var(--f-arabic); letter-spacing: 0; text-transform: none; }
+  .login-bottom a { color: rgba(250,250,250,0.6); }
+  .login-bottom a:hover { color: var(--paper); }
+
+  @media (max-width: 880px) {
+    .login-art { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="login-wrap">
+  <!-- Left -->
+  <aside class="login-art">
+    <video autoplay muted loop playsinline>
+      <source src="assets/intro.mp4" type="video/mp4">
+    </video>
+    <div class="login-quote">
+      <span class="eyebrow" data-en="— On working together" data-ar="— عن العمل المشترك">— On working together</span>
+      <h2 data-en="The portal exists for one reason: so that when you ask “where is it,” the answer is here." data-ar="هذه البوابة موجودة لسبب واحد: حين تسأل «أين هو؟»، الجواب هنا.">
+        "The portal exists for one reason: so that when you ask 'where is it,' the answer is here."
+      </h2>
+      <cite data-en="— Studio note, 2024" data-ar="— مذكرة الاستوديو، ٢٠٢٤">— Studio note, 2024</cite>
+    </div>
+    <div class="login-bottom-meta">
+      <span data-en="White Rose · Client Portal" data-ar="وايت روز · بوابة العميل">White Rose · Client Portal</span>
+      <span>N° 001</span>
+    </div>
+  </aside>
+
+  <!-- Right -->
+  <section class="login-form-side">
+    <div class="top">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><img src="assets/logo.png" alt="" /></span>
+        <span class="brand-text" data-en="White Rose" data-ar="وايت روز">White Rose</span>
+      </a>
+      <button class="lang-toggle" aria-label="Toggle language">
+        <span class="a active">EN</span><span class="sep">/</span><span class="b">ع</span>
+      </button>
+    </div>
+
+    <form class="login-form" onsubmit="goToDashboard(event)">
+      <span class="n" data-en="N° 001 / Authentication" data-ar="رقم ٠٠١ / تسجيل دخول">N° 001 / Authentication</span>
+      <h1 data-en="Welcome <em>back</em>." data-ar="<em>مرحباً</em> بعودتك.">Welcome <em>back</em>.</h1>
+      <p class="sub" data-en="Sign in to access your projects, files, and shared documents." data-ar="سجّل دخولك للوصول إلى مشاريعك وملفاتك ومستنداتك المشتركة.">
+        Sign in to access your projects, files, and shared documents.
+      </p>
+
+      <div class="lf">
+        <label for="username" data-en="Username or email" data-ar="اسم المستخدم أو البريد">Username or email</label>
+        <input id="username" type="text" required data-en="you@company.com" data-ar="you@company.com" placeholder="you@company.com" />
+      </div>
+
+      <div class="lf">
+        <label for="password" data-en="Password" data-ar="كلمة المرور">Password</label>
+        <input id="password" type="password" required data-en="••••••••••••" data-ar="••••••••••••" placeholder="••••••••••••" />
+      </div>
+
+      <div class="login-row">
+        <label>
+          <input type="checkbox" id="remember" />
+          <span data-en="Remember me" data-ar="تذكّرني">Remember me</span>
+        </label>
+        <a href="#" data-en="Forgot password?" data-ar="نسيت كلمة المرور؟">Forgot password?</a>
+      </div>
+
+      <button class="login-submit" type="submit">
+        <span data-en="Sign in" data-ar="تسجيل الدخول">Sign in</span>
+        <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" width="14" height="14"><path d="M1 7h12M8 2l5 5-5 5"/></svg>
+      </button>
+
+      <div class="fineprint" data-en="By signing in you agree to the Client Engagement Terms agreed during onboarding. No data is stored or shared with third parties. Demo access is available on request — contact your account director." data-ar="بتسجيل الدخول، فأنت توافق على شروط التعاقد مع العميل المتفق عليها أثناء الانضمام. لا تُحفظ بياناتك أو تُشارك مع طرف ثالث. الوصول التجريبي متاح عند الطلب — تواصل مع مدير حسابك.">
+        By signing in you agree to the Client Engagement Terms agreed during onboarding. No data is stored or shared with third parties. Demo access is available on request — contact your account director.
+      </div>
+    </form>
+
+    <div class="login-bottom">
+      <span>© 2026</span>
+      <a href="index.html" class="link-u" data-en="← Back to site" data-ar="← العودة للموقع">← Back to site</a>
+    </div>
+  </section>
+</div>
+
+<script src="js/core.js"></script>
+<script>
+  function goToDashboard(e) {
+    e.preventDefault();
+    window.location.href = 'dashboard/index.html';
+  }
+</script>
+</body>
+</html>

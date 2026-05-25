@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Studio — White Rose</title>
+<link rel="stylesheet" href="css/core.css" />
+<link rel="stylesheet" href="css/site.css" />
+<link rel="icon" href="assets/logo.png" type="image/png" />
+<style>
+  .studio-intro {
+    padding: clamp(80px, 14vh, 160px) 0;
+    border-top: 1px solid var(--rule);
+  }
+  .studio-intro .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .studio-intro .media {
+    aspect-ratio: 4/5;
+    background: var(--ink);
+    overflow: hidden;
+  }
+  .studio-intro .media .work-placeholder { width: 100%; height: 100%; }
+  .studio-intro h2 {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(36px, 4.8vw, 72px);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 32px;
+  }
+  .studio-intro h2 em { font-style: italic; }
+  [dir="rtl"] .studio-intro h2 { font-family: var(--f-arabic); font-weight: 400; line-height: 1.15; }
+  .studio-intro p {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--fg-muted);
+    margin-bottom: 20px;
+    max-width: 540px;
+  }
+  [dir="rtl"] .studio-intro p { font-size: 18px; line-height: 1.85; }
+  @media (max-width: 880px) {
+    .studio-intro .grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  /* Beliefs */
+  .beliefs { padding: 120px 0; border-top: 1px solid var(--rule); }
+  .belief-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 1.5fr;
+    gap: 40px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .belief-row:first-of-type { border-top: 1px solid var(--rule); }
+  .belief-row .num {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    color: var(--fg-muted);
+    letter-spacing: 0.12em;
+    padding-top: 8px;
+  }
+  [dir="rtl"] .belief-row .num { font-family: var(--f-arabic); letter-spacing: 0; }
+  .belief-row h4 {
+    font-family: var(--f-display);
+    font-size: clamp(22px, 2.8vw, 36px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .belief-row h4 em { font-style: italic; font-weight: 300; }
+  [dir="rtl"] .belief-row h4 { font-family: var(--f-arabic); font-weight: 500; line-height: 1.3; }
+  .belief-row p {
+    font-size: 15px;
+    color: var(--fg-muted);
+    line-height: 1.6;
+  }
+  [dir="rtl"] .belief-row p { font-size: 16px; line-height: 1.85; }
+
+  @media (max-width: 880px) {
+    .belief-row { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
+  }
+
+  /* Team */
+  .team { padding: 120px 0; border-top: 1px solid var(--rule); background: var(--bg-alt); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 50px 30px;
+    margin-top: 60px;
+  }
+  .team-card {
+    transition: transform 0.5s var(--ease-cinema);
+  }
+  .team-card:hover { transform: translateY(-6px); }
+  .team-card .portrait {
+    aspect-ratio: 3/4;
+    background: var(--ink);
+    margin-bottom: 18px;
+    overflow: hidden;
+    position: relative;
+  }
+  .team-card .portrait .work-placeholder { width: 100%; height: 100%; }
+  .team-card .portrait .work-placeholder .num-lg { font-size: 160px; }
+  .team-card .name {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    margin-bottom: 2px;
+  }
+  .team-card .name em { font-style: italic; }
+  [dir="rtl"] .team-card .name { font-family: var(--f-arabic); font-weight: 500; }
+  .team-card .role {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  [dir="rtl"] .team-card .role { font-family: var(--f-arabic); letter-spacing: 0; text-transform: none; font-size: 13px; }
+
+  @media (max-width: 880px) {
+    .team-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Numbers */
+  .numbers {
+    padding: 120px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .num-cell {
+    padding: 50px 30px;
+    border-right: 1px solid var(--rule);
+  }
+  .num-cell:last-child { border-right: none; }
+  .num-cell .v {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+  }
+  .num-cell .v em { font-style: italic; }
+  .num-cell .l { font-size: 13px; color: var(--fg-muted); line-height: 1.5; }
+  [dir="rtl"] .num-cell .l { font-size: 14px; line-height: 1.7; }
+
+  @media (max-width: 880px) {
+    .numbers-grid { grid-template-columns: 1fr 1fr; }
+    .num-cell { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .num-cell:nth-child(2n) { border-right: none; }
+    .num-cell:nth-last-child(-n+2) { border-bottom: none; }
+  }
+</style>
+</head>
+<body class="grain">
+
+<header class="nav">
+  <div class="shell nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><img src="assets/logo.png" alt="" /></span>
+      <span class="brand-text" data-en="White Rose" data-ar="وايت روز">White Rose</span>
+    </a>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" data-en="Index" data-ar="الرئيسية">Index</a></li>
+        <li><a href="work.html" data-en="Work" data-ar="الأعمال">Work</a></li>
+        <li><a href="services.html" data-en="Services" data-ar="الخدمات">Services</a></li>
+        <li><a href="studio.html" class="active" data-en="Studio" data-ar="الاستوديو">Studio</a></li>
+        <li><a href="contact.html" data-en="Contact" data-ar="التواصل">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle"><span class="a active">EN</span><span class="sep">/</span><span class="b">ع</span></button>
+      <a href="login.html" class="btn" style="padding:10px 18px;font-size:12px;" data-en="Client portal" data-ar="بوابة العميل">Client portal</a>
+      <button class="menu-btn"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <nav>
+    <a href="index.html" data-en="Index" data-ar="الرئيسية">Index</a>
+    <a href="work.html" data-en="Work" data-ar="الأعمال">Work</a>
+    <a href="services.html" data-en="Services" data-ar="الخدمات">Services</a>
+    <a href="studio.html" data-en="Studio" data-ar="الاستوديو">Studio</a>
+    <a href="contact.html" data-en="Contact" data-ar="التواصل">Contact</a>
+  </nav>
+</div>
+
+<section class="page-head">
+  <div class="shell">
+    <div class="crumbs reveal"><span data-en="Index" data-ar="الرئيسية">Index</span><span>/</span><span data-en="Studio" data-ar="الاستوديو">Studio</span></div>
+    <h1 class="reveal" data-en="A small <em>studio</em>,<br/>quietly held." data-ar="استوديو <em>صغير</em>،<br/>يُدار بهدوء.">A small <em>studio</em>,<br/>quietly held.</h1>
+    <p class="lede reveal" data-en="We are nine people who design — and one who runs the place so the others can. Founded in 2024 in Jeddah, working with clients across the Gulf, Europe, and North America." data-ar="نحن تسعة أشخاص نُصمّم — وواحدٌ يُدير المكان كي يستطيع البقية ذلك. تأسّس الاستوديو عام ٢٠٢٤ في جدّة، ويعمل مع عملاء في الخليج وأوروبا وأمريكا الشمالية.">
+      We are nine people who design — and one who runs the place so the others can. Founded in 2024 in Jeddah, working with clients across the Gulf, Europe, and North America.
+    </p>
+  </div>
+</section>
+
+<!-- ===== STUDIO INTRO ===== -->
+<section class="studio-intro">
+  <div class="shell">
+    <div class="grid">
+      <div class="media reveal">
+        <div class="work-placeholder"><span class="num-lg">WR</span></div>
+      </div>
+      <div>
+        <p class="eyebrow reveal" data-en="— Founder's note" data-ar="— كلمة المؤسّس">— Founder's note</p>
+        <h2 class="reveal" data-en="We started White Rose to make work we'd be proud to see in <em>ten years</em>." data-ar="بدأنا وايت روز لنصنع عملاً نفخر برؤيته بعد <em>عشر سنوات</em>.">We started White Rose to make work we'd be proud to see in <em>ten years</em>.</h2>
+        <p class="reveal" data-en="The brief was personal. After a decade inside larger agencies, we wanted to build a place small enough to take care of every page that left it, and serious enough to be trusted with a brand's first ten years." data-ar="كان المختصر شخصياً. بعد عقد داخل وكالات أكبر، أردنا أن نبني مكاناً صغيراً يكفي ليعتني بكل صفحة تغادره، وجادّاً يكفي ليُؤتمَن على السنوات العشر الأولى من علامة.">
+          The brief was personal. After a decade inside larger agencies, we wanted to build a place small enough to take care of every page that left it, and serious enough to be trusted with a brand's first ten years.
+        </p>
+        <p class="reveal" data-en="We do not pitch. We do not enter awards. We do not work on accounts we cannot say yes to fully. We take five new engagements per year." data-ar="لا نتقدّم لمزايدات. لا نشارك في جوائز. لا نقبل حسابات لا نستطيع قول نعم لها بالكامل. نأخذ خمسة تعاقدات جديدة في السنة.">
+          We do not pitch. We do not enter awards. We do not work on accounts we cannot say yes to fully. We take five new engagements per year.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BELIEFS ===== -->
+<section class="beliefs">
+  <div class="shell">
+    <div class="sec-head">
+      <div class="index reveal" data-en="(02 / Beliefs)" data-ar="(٠٢ / قناعات)">(02 / Beliefs)</div>
+      <h2 class="reveal" data-en="A short list of things we keep <em>relearning</em>." data-ar="قائمة قصيرة بأشياء نُعيد <em>تعلّمها</em>.">A short list of things we keep <em>relearning</em>.</h2>
+    </div>
+
+    <div class="belief-row reveal">
+      <div class="num">01</div>
+      <h4 data-en="Restraint is the <em>luxury</em>." data-ar="الانضباط هو <em>الفخامة</em>.">Restraint is the <em>luxury</em>.</h4>
+      <p data-en="Anyone with a budget can add. The work that lasts is almost always defined by what was taken out — the typeface no one used, the gesture nobody insisted on, the second logo that never happened." data-ar="أيّ شخص بميزانية يستطيع أن يُضيف. العمل الذي يصمد، يُعرَّف غالباً بما حُذف منه — الخطّ الذي لم يستخدمه أحد، الإيماءة التي لم يُصرّ عليها أحد، الشعار الثاني الذي لم يولد.">Anyone with a budget can add. The work that lasts is almost always defined by what was taken out — the typeface no one used, the gesture nobody insisted on, the second logo that never happened.</p>
+    </div>
+
+    <div class="belief-row reveal">
+      <div class="num">02</div>
+      <h4 data-en="A brand is the <em>twentieth</em> touch." data-ar="العلامة هي <em>اللمسة العشرون</em>.">A brand is the <em>twentieth</em> touch.</h4>
+      <p data-en="The first impression is luck. The second is design. The twentieth is what determines whether anyone tells anyone else. We design for the long sequence." data-ar="الانطباع الأول حظ. الثاني تصميم. والعشرون هو ما يحسم: هل سيُحدّث أحدٌ أحداً؟ نحن نصمّم للتسلسل الطويل.">The first impression is luck. The second is design. The twentieth is what determines whether anyone tells anyone else. We design for the long sequence.</p>
+    </div>
+
+    <div class="belief-row reveal">
+      <div class="num">03</div>
+      <h4 data-en="<em>Writing</em> is part of the design." data-ar="<em>الكتابة</em> جزء من التصميم.">Writing is part of the design.</h4>
+      <p data-en="Wordmark. Headline. Caption. Microcopy. Signage. The voice does as much work as the visual system, and it deteriorates faster if it isn't governed by the same care." data-ar="الشعار، العنوان، التعليق، النص الصغير، اللافتة. الصوت يقوم بقدر ما يقوم به النظام البصري من العمل، ويتدهور أسرع إن لم يحكمه نفس الحرص.">Wordmark. Headline. Caption. Microcopy. Signage. The voice does as much work as the visual system, and it deteriorates faster if it isn't governed by the same care.</p>
+    </div>
+
+    <div class="belief-row reveal">
+      <div class="num">04</div>
+      <h4 data-en="The <em>handoff</em> matters more than the launch." data-ar="<em>التسليم</em> أهم من الإطلاق.">The <em>handoff</em> matters more than the launch.</h4>
+      <p data-en="Beautiful work that can't be maintained becomes ugly work very quickly. We deliver systems that the in-house team can carry on Monday morning without us in the room." data-ar="عمل جميل لا يمكن صيانته يصير قبيحاً سريعاً. نُسلّم أنظمة يقدر الفريق الداخلي على مواصلتها صباح الإثنين بدوننا في الغرفة.">Beautiful work that can't be maintained becomes ugly work very quickly. We deliver systems that the in-house team can carry on Monday morning without us in the room.</p>
+    </div>
+
+    <div class="belief-row reveal">
+      <div class="num">05</div>
+      <h4 data-en="<em>Print</em> still has a vote." data-ar="<em>المطبوع</em> ما زال له صوت.">Print still has a vote.</h4>
+      <p data-en="A screen flattens hierarchy, weight, gloss, smell, and time. A printed page resists all of that. Most of our visual judgments are made by holding a proof, not zooming in on a file." data-ar="الشاشة تُسطّح التراتب والوزن واللمعان والرائحة والزمن. الصفحة المطبوعة تُقاوم كل ذلك. معظم أحكامنا البصرية تُتخذ بإمساك بروفة، لا بتكبير ملف.">A screen flattens hierarchy, weight, gloss, smell, and time. A printed page resists all of that. Most of our visual judgments are made by holding a proof, not zooming in on a file.</p>
+    </div>
+
+    <div class="belief-row reveal">
+      <div class="num">06</div>
+      <h4 data-en="We are <em>not</em> the brand." data-ar="نحن <em>لسنا</em> العلامة.">We are <em>not</em> the brand.</h4>
+      <p data-en="Our names go in the colophon, never on the cover. The client is the author. We are the editor. The work belongs to whoever paid for it and lives with it." data-ar="أسماؤنا في صفحة الإسناد، لا على الغلاف. العميل هو المؤلّف. نحن المحرّر. العمل ملكٌ لمن دفع ثمنه وعاش معه.">Our names go in the colophon, never on the cover. The client is the author. We are the editor. The work belongs to whoever paid for it and lives with it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section class="team">
+  <div class="shell">
+    <div class="sec-head">
+      <div class="index reveal" data-en="(03 / The studio)" data-ar="(٠٣ / الفريق)">(03 / The studio)</div>
+      <h2 class="reveal" data-en="Ten <em>people</em>." data-ar="عشرة <em>أشخاص</em>.">Ten <em>people</em>.</h2>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="portrait"><div class="work-placeholder"><span class="num-lg">A</span></div></div>
+        <div class="name" data-en="A. Tariq" data-ar="أ. طارق">A. Tariq</div>
+        <div class="role" data-en="Founder · Creative Director" data-ar="مؤسّس · مدير إبداعي">Founder · Creative Director</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="portrait"><div class="work-placeholder"><span class="num-lg">N</span></div></div>
+        <div class="name" data-en="N. Al-Rashid" data-ar="ن. الرشيد">N. Al-Rashid</div>
+        <div class="role" data-en="Design Director" data-ar="مديرة التصميم">Design Director</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="portrait"><div class="work-placeholder"><span class="num-lg">S</span></div></div>
+        <div class="name" data-en="S. Halabi" data-ar="س. الحلبي">S. Halabi</div>
+        <div class="role" data-en="Senior Designer · Type" data-ar="مصمّم أوّل · الخطوط">Senior Designer · Type</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="portrait"><div class="work-placeholder"><span class="num-lg">M</span></div></div>
+        <div class="name" data-en="M. Aoun" data-ar="م. عون">M. Aoun</div>
+        <div class="role" data-en="Senior Designer · Brand" data-ar="مصمّمة أولى · الهوية">Senior Designer · Brand</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="portrait"><div class="work-placeholder"><span class="num-lg">F</span></div></div>
+        <div class="name" data-en="F. Yamani" data-ar="ف. اليماني">F. Yamani</div>
+        <div class="role" data-en="Designer · Product" data-ar="مصمّمة · المنتج">Designer · Product</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="portrait"><div class="work-placeholder"><span class="num-lg">K</span></div></div>
+        <div class="name" data-en="K. Saleh" data-ar="ك. صالح">K. Saleh</div>
+        <div class="role" data-en="Designer · Motion" data-ar="مصمّم · موشن">Designer · Motion</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="portrait"><div class="work-placeholder"><span class="num-lg">R</span></div></div>
+        <div class="name" data-en="R. Idrissi" data-ar="ر. الإدريسي">R. Idrissi</div>
+        <div class="role" data-en="Strategist · Words" data-ar="استراتيجي · كلمات">Strategist · Words</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="portrait"><div class="work-placeholder"><span class="num-lg">L</span></div></div>
+        <div class="name" data-en="L. Tahir" data-ar="ل. طاهر">L. Tahir</div>
+        <div class="role" data-en="Producer" data-ar="منتجة">Producer</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="portrait"><div class="work-placeholder"><span class="num-lg">H</span></div></div>
+        <div class="name" data-en="H. Bin Mohsen" data-ar="هـ. بن محسن">H. Bin Mohsen</div>
+        <div class="role" data-en="Producer · Print" data-ar="منتج · مطبوعات">Producer · Print</div>
+      </div>
+      <div class="team-card reveal">
+        <div class="portrait"><div class="work-placeholder"><span class="num-lg">Z</span></div></div>
+        <div class="name" data-en="Z. Mubarak" data-ar="ز. مبارك">Z. Mubarak</div>
+        <div class="role" data-en="Studio Manager" data-ar="مديرة الاستوديو">Studio Manager</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NUMBERS ===== -->
+<section class="numbers">
+  <div class="shell">
+    <div class="sec-head">
+      <div class="index reveal" data-en="(04 / By numbers)" data-ar="(٠٤ / بالأرقام)">(04 / By numbers)</div>
+      <h2 class="reveal" data-en="Some <em>data</em>, sparingly used." data-ar="بعض <em>الأرقام</em>، باعتدال.">Some <em>data</em>, sparingly used.</h2>
+    </div>
+
+    <div class="numbers-grid reveal">
+      <div class="num-cell">
+        <div class="v">10</div>
+        <div class="l" data-en="people in the studio" data-ar="أشخاص في الاستوديو">people in the studio</div>
+      </div>
+      <div class="num-cell">
+        <div class="v">5<em>/yr</em></div>
+        <div class="l" data-en="new engagements taken" data-ar="تعاقدات جديدة نأخذها سنوياً">new engagements taken</div>
+      </div>
+      <div class="num-cell">
+        <div class="v">82<em>%</em></div>
+        <div class="l" data-en="of clients return for a second engagement" data-ar="من العملاء يعودون لتعاقد ثانٍ">of clients return for a second engagement</div>
+      </div>
+      <div class="num-cell">
+        <div class="v">0</div>
+        <div class="l" data-en="awards entered to date" data-ar="جوائز شاركنا فيها حتى اليوم">awards entered to date</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="shell">
+    <div class="cta-eyebrow eyebrow reveal" data-en="— Think we're a fit?" data-ar="— تظنّنا مناسبين؟">— Think we're a fit?</div>
+    <h2 class="cta-title reveal" data-en="Let's <em>meet</em>." data-ar="هيا <em>نلتقي</em>.">Let's <em>meet</em>.</h2>
+    <div class="cta-actions reveal">
+      <a href="contact.html" class="btn solid">
+        <span data-en="Start a conversation" data-ar="ابدأ المحادثة">Start a conversation</span>
+        <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3 data-en="A studio for the <em>second</em> look." data-ar="استوديو يصنع للنظرة <em>الثانية</em>.">A studio for the <em>second</em> look.</h3>
+        <p data-en="White Rose is an independent creative practice based in Jeddah." data-ar="وايت روز استوديو إبداعي مستقل في جدّة.">White Rose is an independent creative practice based in Jeddah.</p>
+      </div>
+      <div>
+        <h5 data-en="Studio" data-ar="الاستوديو">Studio</h5>
+        <ul>
+          <li><a href="studio.html" data-en="About" data-ar="عنّا">About</a></li>
+          <li><a href="services.html" data-en="Services" data-ar="الخدمات">Services</a></li>
+          <li><a href="work.html" data-en="Work" data-ar="الأعمال">Work</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-en="Contact" data-ar="التواصل">Contact</h5>
+        <ul><li><a href="mailto:hello@whiterose.studio">hello@whiterose.studio</a></li></ul>
+      </div>
+      <div>
+        <h5 data-en="Elsewhere" data-ar="حسابات أخرى">Elsewhere</h5>
+        <ul><li><a href="#">Instagram</a></li><li><a href="#">Behance</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-mega" aria-hidden="true" data-en="White <em>Rose</em>" data-ar="وايت <em>روز</em>">White <em>Rose</em></div>
+    <div class="footer-bottom">
+      <small data-en="© 2026 White Rose Studio." data-ar="© ٢٠٢٦ وايت روز ستوديو.">© 2026 White Rose Studio.</small>
+    </div>
+  </div>
+</footer>
+
+<script src="js/core.js"></script>
+</body>
+</html>

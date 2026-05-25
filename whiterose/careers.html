@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Careers — White Rose</title>
+<link rel="stylesheet" href="css/core.css" />
+<link rel="stylesheet" href="css/site.css" />
+<link rel="icon" href="assets/logo.png" type="image/png" />
+<style>
+  .careers-intro {
+    padding: clamp(60px, 10vh, 120px) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .careers-intro-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(40px, 6vw, 100px);
+    align-items: start;
+  }
+  .careers-intro h2 {
+    font-family: var(--f-display);
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+  [dir="rtl"] .careers-intro h2 { font-family: var(--f-arabic); font-weight: 500; font-size: clamp(28px, 3.5vw, 48px); letter-spacing: 0; }
+  .careers-intro p {
+    font-size: 15px;
+    color: var(--fg-secondary);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+
+  .values-section {
+    padding: clamp(80px, 12vh, 140px) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+  }
+  .value-card {
+    padding: 32px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .value-num {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    color: var(--fg-muted);
+    margin-bottom: 16px;
+  }
+  .value-card h3 {
+    font-family: var(--f-display);
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  [dir="rtl"] .value-card h3 { font-family: var(--f-arabic); font-weight: 600; letter-spacing: 0; }
+  .value-card p {
+    font-size: 14px;
+    color: var(--fg-secondary);
+    line-height: 1.65;
+  }
+
+  .openings-section {
+    padding: clamp(80px, 12vh, 140px) 0;
+  }
+  .openings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 48px;
+  }
+  .openings-header h2 {
+    font-family: var(--f-display);
+    font-size: clamp(24px, 3vw, 40px);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+  }
+  [dir="rtl"] .openings-header h2 { font-family: var(--f-arabic); font-weight: 500; letter-spacing: 0; }
+  .openings-count {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    color: var(--fg-muted);
+  }
+
+  .no-openings {
+    padding: 80px 40px;
+    text-align: center;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  .no-openings h3 {
+    font-family: var(--f-display);
+    font-size: 22px;
+    font-weight: 300;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  [dir="rtl"] .no-openings h3 { font-family: var(--f-arabic); font-weight: 500; letter-spacing: 0; }
+  .no-openings p {
+    font-size: 14px;
+    color: var(--fg-secondary);
+    line-height: 1.7;
+    max-width: 420px;
+    margin: 0 auto 24px;
+  }
+  .no-openings a {
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 768px) {
+    .careers-intro-grid { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="shell nav-inner">
+    <a href="index.html" class="brand-mark"><img src="assets/logo.png" alt="White Rose" /></a>
+    <div class="nav-links">
+      <a href="work.html" data-en="Work" data-ar="أعمالنا">Work</a>
+      <a href="services.html" data-en="Services" data-ar="خدماتنا">Services</a>
+      <a href="studio.html" data-en="Studio" data-ar="الاستوديو">Studio</a>
+      <a href="careers.html" class="active" data-en="Careers" data-ar="انضم لنا">Careers</a>
+      <a href="contact.html" data-en="Contact" data-ar="تواصل">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="lang-toggle" onclick="setLang(getLang()==='en'?'ar':'en')"><span data-en="ع" data-ar="EN">ع</span></button>
+      <a href="login.html" class="btn btn--sm" data-en="Client Portal" data-ar="بوابة العميل">Client Portal</a>
+      <button class="mobile-toggle" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <a href="work.html" data-en="Work" data-ar="أعمالنا">Work</a>
+  <a href="services.html" data-en="Services" data-ar="خدماتنا">Services</a>
+  <a href="studio.html" data-en="Studio" data-ar="الاستوديو">Studio</a>
+  <a href="careers.html" data-en="Careers" data-ar="انضم لنا">Careers</a>
+  <a href="contact.html" data-en="Contact" data-ar="تواصل">Contact</a>
+</div>
+
+<!-- PAGE HEAD -->
+<header class="page-head">
+  <div class="shell">
+    <p class="eyebrow reveal" data-en="Careers" data-ar="وظائف">Careers</p>
+    <h1 class="display reveal" data-en="Join the quiet craft" data-ar="انضم إلى الحِرفة الهادئة" data-split>Join the quiet craft</h1>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="careers-intro">
+  <div class="shell">
+    <div class="careers-intro-grid">
+      <h2 class="reveal" data-en="We look for people who care about the details others overlook." data-ar="نبحث عن أشخاص يهتمون بالتفاصيل التي يتجاهلها الآخرون.">We look for people who care about the details others overlook.</h2>
+      <div>
+        <p class="reveal" data-en="White Rose is a small studio by intention. We value depth over breadth, craft over speed, and taste over trends. If you believe design is a form of care, we'd like to hear from you." data-ar="وايت روز استوديو صغير بالاختيار. نقدّر العمق على الانتشار، والحرفة على السرعة، والذوق على الموضة. إذا كنت تؤمن أن التصميم شكل من أشكال العناية، نحب نسمع منك.">White Rose is a small studio by intention. We value depth over breadth, craft over speed, and taste over trends. If you believe design is a form of care, we'd like to hear from you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="shell">
+    <p class="eyebrow reveal" data-en="What we believe" data-ar="ما نؤمن به">What we believe</p>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="value-num">01</div>
+        <h3 data-en="Craft is non-negotiable" data-ar="الحرفة غير قابلة للتفاوض">Craft is non-negotiable</h3>
+        <p data-en="Every pixel, every curve, every transition. We don't ship work we wouldn't put our name on." data-ar="كل بكسل، كل منحنى، كل حركة. لا نقدم عمل ما نفتخر فيه.">Every pixel, every curve, every transition. We don't ship work we wouldn't put our name on.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-num">02</div>
+        <h3 data-en="Silence is productive" data-ar="الصمت منتج">Silence is productive</h3>
+        <p data-en="We protect focus. No endless meetings, no performative urgency. Deep work happens in calm." data-ar="نحمي التركيز. بدون اجتماعات لا نهائية، وبدون استعجال مصطنع. العمل العميق يحصل بهدوء.">We protect focus. No endless meetings, no performative urgency. Deep work happens in calm.</p>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-num">03</div>
+        <h3 data-en="Taste over technique" data-ar="الذوق فوق التقنية">Taste over technique</h3>
+        <p data-en="Tools change. Software updates. But the eye — the sense of what's right — that's what we hire for." data-ar="الأدوات تتغير. البرامج تتحدث. لكن العين — الإحساس بالصح — هذا اللي نوظف عليه.">Tools change. Software updates. But the eye — the sense of what's right — that's what we hire for.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPENINGS -->
+<section class="openings-section">
+  <div class="shell">
+    <div class="openings-header">
+      <h2 class="reveal" data-en="Open positions" data-ar="الوظائف المتاحة">Open positions</h2>
+      <span class="openings-count" data-en="0 positions" data-ar="٠ وظائف">0 positions</span>
+    </div>
+
+    <div class="no-openings reveal">
+      <h3 data-en="No open positions right now" data-ar="لا توجد وظائف متاحة حالياً">No open positions right now</h3>
+      <p data-en="We're not actively hiring, but we're always interested in meeting exceptional people. Send us your portfolio and a note about what excites you." data-ar="لا نوظف حالياً، لكن دائماً مهتمين نتعرف على أشخاص استثنائيين. أرسل لنا معرض أعمالك ونبذة عن اللي يحمسك.">We're not actively hiring, but we're always interested in meeting exceptional people. Send us your portfolio and a note about what excites you.</p>
+      <a href="contact.html" data-en="Get in touch →" data-ar="تواصل معنا →">Get in touch →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="shell">
+    <div class="footer-mega reveal" data-en="White Rose" data-ar="وايت روز">White Rose</div>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-tagline" data-en="A studio for quiet ambition." data-ar="استوديو للطموح الهادئ.">A studio for quiet ambition.</p>
+        <p class="footer-copy">© 2026 White Rose Studio</p>
+      </div>
+      <div>
+        <p class="footer-label" data-en="Pages" data-ar="صفحات">Pages</p>
+        <a href="work.html" data-en="Work" data-ar="أعمالنا">Work</a>
+        <a href="services.html" data-en="Services" data-ar="خدماتنا">Services</a>
+        <a href="studio.html" data-en="Studio" data-ar="الاستوديو">Studio</a>
+        <a href="contact.html" data-en="Contact" data-ar="تواصل">Contact</a>
+      </div>
+      <div>
+        <p class="footer-label" data-en="Connect" data-ar="تواصل">Connect</p>
+        <a href="#">Instagram</a>
+        <a href="#">Behance</a>
+        <a href="#">LinkedIn</a>
+      </div>
+      <div>
+        <p class="footer-label" data-en="Legal" data-ar="قانوني">Legal</p>
+        <a href="privacy.html" data-en="Privacy Policy" data-ar="سياسة الخصوصية">Privacy Policy</a>
+        <a href="privacy.html" data-en="Terms" data-ar="الشروط">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="grain"></div>
+<div class="cursor"></div>
+<script src="js/core.js"></script>
+</body>
+</html>

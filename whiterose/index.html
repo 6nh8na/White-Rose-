@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>White Rose — A Creative Studio</title>
+<meta name="description" content="White Rose is a creative studio building brands, products, and visual languages for ambitious companies." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="css/core.css" />
+<link rel="stylesheet" href="css/site.css" />
+<link rel="icon" href="assets/logo.png" type="image/png" />
+</head>
+<body class="grain">
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="shell nav-inner">
+    <a href="index.html" class="brand" aria-label="White Rose">
+      <span class="brand-mark"><img src="assets/logo.png" alt="" /></span>
+      <span class="brand-text" data-en="White Rose" data-ar="وايت روز">White Rose</span>
+    </a>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="active" data-en="Index" data-ar="الرئيسية">Index</a></li>
+        <li><a href="work.html" data-en="Work" data-ar="الأعمال">Work</a></li>
+        <li><a href="services.html" data-en="Services" data-ar="الخدمات">Services</a></li>
+        <li><a href="studio.html" data-en="Studio" data-ar="الاستوديو">Studio</a></li>
+        <li><a href="contact.html" data-en="Contact" data-ar="التواصل">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle" aria-label="Toggle language">
+        <span class="a active">EN</span>
+        <span class="sep">/</span>
+        <span class="b">ع</span>
+      </button>
+      <a href="login.html" class="btn" style="padding:10px 18px;font-size:12px;" data-en="Client portal" data-ar="بوابة العميل">Client portal</a>
+      <button class="menu-btn" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu">
+  <nav>
+    <a href="index.html" data-en="Index" data-ar="الرئيسية">Index</a>
+    <a href="work.html" data-en="Work" data-ar="الأعمال">Work</a>
+    <a href="services.html" data-en="Services" data-ar="الخدمات">Services</a>
+    <a href="studio.html" data-en="Studio" data-ar="الاستوديو">Studio</a>
+    <a href="contact.html" data-en="Contact" data-ar="التواصل">Contact</a>
+    <a href="login.html" data-en="Client portal" data-ar="بوابة العميل">Client portal</a>
+  </nav>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-video" aria-hidden="true">
+    <video autoplay muted loop playsinline poster="assets/logo.png">
+      <source src="assets/intro.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="shell hero-content">
+    <div class="hero-top">
+      <div class="hero-meta reveal">
+        <span class="label eyebrow" data-en="Studio · Est. 2024" data-ar="استوديو · تأسس ٢٠٢٤">Studio · Est. 2024</span>
+        <span class="value" data-en="Jeddah, KSA" data-ar="جدّة، المملكة العربية السعودية">Jeddah, KSA</span>
+      </div>
+      <div class="hero-meta reveal" style="text-align:right">
+        <span class="label eyebrow" data-en="N° 001" data-ar="رقم ٠٠١">N° 001</span>
+        <span class="value num" id="clock">—</span>
+      </div>
+    </div>
+
+    <h1 class="display hero-title">
+      <span class="row split-line"><span data-en="A studio for" data-ar="استوديو يصنع">A studio for</span></span>
+      <span class="row split-line"><span data-en="<em>quiet</em> ambition." data-ar="<em>الطموح</em> الهادئ.">quiet ambition.</span></span>
+    </h1>
+
+    <div class="hero-bottom reveal">
+      <p class="hero-blurb" data-en="White Rose is an independent creative practice. We build <strong>brands, products, and visual languages</strong> for companies that want their work to outlast the trend cycle." data-ar="وايت روز استوديو إبداعي مستقل. نصمم <strong>الهويات والمنتجات واللغة البصرية</strong> للشركات التي تطمح أن يبقى عملها أبعد من الموضة.">
+        White Rose is an independent creative practice. We build <strong>brands, products, and visual languages</strong> for companies that want their work to outlast the trend cycle.
+      </p>
+      <a href="work.html" class="btn solid" data-hover>
+        <span data-en="See selected work" data-ar="شاهد المختارات">See selected work</span>
+        <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg>
+      </a>
+      <div class="hero-cta-wrap">
+        <a href="#manifesto" class="hero-scroll">
+          <span class="hero-scroll-line"></span>
+          <span data-en="Scroll" data-ar="تابع">Scroll</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TICKER ===== -->
+<section class="ticker" aria-hidden="true">
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="ticker-item"><span data-en="Brand systems" data-ar="أنظمة الهوية">Brand systems</span><span class="dot"></span></span>
+      <span class="ticker-item"><em data-en="Identity" data-ar="الهوية البصرية">Identity</em><span class="dot"></span></span>
+      <span class="ticker-item"><span data-en="Motion" data-ar="حركة الصورة">Motion</span><span class="dot"></span></span>
+      <span class="ticker-item"><em data-en="Interfaces" data-ar="الواجهات">Interfaces</em><span class="dot"></span></span>
+      <span class="ticker-item"><span data-en="Editorial" data-ar="تحرير بصري">Editorial</span><span class="dot"></span></span>
+      <span class="ticker-item"><em data-en="Direction" data-ar="الإدارة الفنية">Direction</em><span class="dot"></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MANIFESTO ===== -->
+<section class="manifesto" id="manifesto">
+  <div class="shell">
+    <div class="manifesto-grid">
+      <div class="manifesto-img reveal">
+        <video autoplay muted loop playsinline>
+          <source src="assets/intro.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="manifesto-text">
+        <p class="eyebrow reveal" data-en="— On approach" data-ar="— عن منهجنا">— On approach</p>
+        <h3 class="reveal" data-en="We design for the second look. The work has to <em>survive</em> the first impression and earn the next one." data-ar="نُصمّم للنظرة الثانية. على العمل أن يصمد بعد الانطباع الأول، ويستحقّ ما يليه.">
+          We design for the second look. The work has to <em>survive</em> the first impression and earn the next one.
+        </h3>
+        <p class="reveal" data-en="Most agencies optimize for what looks new on launch day. We design for the slow accumulation of credibility — systems that age into themselves, identities that read truer in year three than year one." data-ar="معظم الاستوديوهات تُحسّن العمل ليبدو جديداً يوم الإطلاق. نحن نصمّم لمصداقية تتراكم ببطء — أنظمة تنضج بمرور الوقت، وهويات تُقرأ أصدق في عامها الثالث منها في الأول.">
+          Most agencies optimize for what looks new on launch day. We design for the slow accumulation of credibility — systems that age into themselves, identities that read truer in year three than year one.
+        </p>
+        <p class="reveal" data-en="That demands restraint, taste, and a certain stubbornness about doing things properly. It's slower. It's also why our clients stay." data-ar="هذا يتطلّب ضبطاً وذوقاً، ونوعاً من العناد في إتقان التفاصيل. الطريقة أبطأ. ولهذا يبقى عملاؤنا معنا.">
+          That demands restraint, taste, and a certain stubbornness about doing things properly. It's slower. It's also why our clients stay.
+        </p>
+
+        <div class="manifesto-meta reveal">
+          <div>
+            <div class="v num">06</div>
+            <div class="l" data-en="Disciplines practiced" data-ar="تخصص نمارسه">Disciplines practiced</div>
+          </div>
+          <div>
+            <div class="v num">∞</div>
+            <div class="l" data-en="Templates used" data-ar="قالب نستخدمه">Templates used</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services sec">
+  <div class="shell">
+    <div class="sec-head">
+      <div class="index reveal" data-en="(02 / Services)" data-ar="(٠٢ / الخدمات)">(02 / Services)</div>
+      <h2 class="reveal" data-en="A small set of <em>practices</em>, executed with disproportionate care." data-ar="مجموعة <em>محدودة</em> من التخصصات، نُتقنها بعناية غير متناسبة.">
+        A small set of <em>practices</em>, executed with disproportionate care.
+      </h2>
+    </div>
+
+    <div class="svc-list">
+      <a class="svc-row" href="services.html">
+        <span class="num">01</span>
+        <span class="title" data-en="Brand <em>Identity</em>" data-ar="الهوية <em>البصرية</em>">Brand <em>Identity</em></span>
+        <span class="desc" data-en="Naming, marks, type systems, and the long documents that make an identity actually usable by the people who inherit it." data-ar="تسمية العلامة، الشعارات، أنظمة الخطوط، والوثائق التفصيلية التي تجعل الهوية قابلة للاستخدام فعلاً من قِبَل من يرثها.">
+          Naming, marks, type systems, and the long documents that make an identity actually usable by the people who inherit it.
+        </span>
+        <span class="arr"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="svc-row" href="services.html">
+        <span class="num">02</span>
+        <span class="title" data-en="Graphic <em>Design</em>" data-ar="التصميم <em>الجرافيكي</em>">Graphic <em>Design</em></span>
+        <span class="desc" data-en="Editorial layouts, campaigns, packaging, print. Composition as a discipline, not a decoration." data-ar="تصاميم تحريرية، حملات، تغليف، مطبوعات. التركيب فنّ مستقل، لا زخرفة.">
+          Editorial layouts, campaigns, packaging, print. Composition as a discipline, not a decoration.
+        </span>
+        <span class="arr"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="svc-row" href="services.html">
+        <span class="num">03</span>
+        <span class="title" data-en="Motion &amp; <em>Film</em>" data-ar="الموشن <em>والأفلام</em>">Motion &amp; <em>Film</em></span>
+        <span class="desc" data-en="Title sequences, brand films, social cutdowns, identity in motion. Editing as authorship." data-ar="تترات وأفلام للعلامات، نسخ مختصرة للسوشال، هوية تتحرّك. المونتاج بوصفه تأليفاً.">
+          Title sequences, brand films, social cutdowns, identity in motion. Editing as authorship.
+        </span>
+        <span class="arr"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="svc-row" href="services.html">
+        <span class="num">04</span>
+        <span class="title" data-en="UI / <em>UX</em>" data-ar="تصميم <em>الواجهات</em>">UI / <em>UX</em></span>
+        <span class="desc" data-en="Product interfaces and digital experiences. Frame by frame, state by state, with the same care given to a printed page." data-ar="واجهات للمنتجات الرقمية وتجارب استخدام. شاشة بشاشة، حالة بحالة، بنفس عناية الصفحة المطبوعة.">
+          Product interfaces and digital experiences. Frame by frame, state by state, with the same care given to a printed page.
+        </span>
+        <span class="arr"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="svc-row" href="services.html">
+        <span class="num">05</span>
+        <span class="title" data-en="Creative <em>Direction</em>" data-ar="الإدارة <em>الفنية</em>">Creative <em>Direction</em></span>
+        <span class="desc" data-en="For teams that already have the talent and the budget — and need someone to hold the line on quality across campaigns." data-ar="للفرق التي تملك المواهب والميزانية — وتحتاج من يضبط مستوى الجودة عبر حملاتها.">
+          For teams that already have the talent and the budget — and need someone to hold the line on quality across campaigns.
+        </span>
+        <span class="arr"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="svc-row" href="services.html">
+        <span class="num">06</span>
+        <span class="title" data-en="Content &amp; <em>Marketing</em>" data-ar="المحتوى <em>والتسويق</em>">Content &amp; <em>Marketing</em></span>
+        <span class="desc" data-en="Editorial-grade content that earns attention because it deserves it. Strategy, art direction, production." data-ar="محتوى بمستوى تحريري يستحقّ الانتباه. استراتيجية، إدارة فنية، إنتاج.">
+          Editorial-grade content that earns attention because it deserves it. Strategy, art direction, production.
+        </span>
+        <span class="arr"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PORTFOLIO ===== -->
+<section class="portfolio sec">
+  <div class="shell">
+    <div class="sec-head">
+      <div class="index reveal" data-en="(03 / Selected)" data-ar="(٠٣ / مختارات)">(03 / Selected)</div>
+      <h2 class="reveal" data-en="Selected work, recent first." data-ar="أعمال مختارة، الأحدث أولاً.">Selected work, recent first.</h2>
+    </div>
+
+    <div class="work-grid">
+      <a class="work-card reveal" href="project.html">
+        <div class="work-thumb">
+          <div class="work-thumb-inner">
+            <div class="work-placeholder"><span class="num-lg">01</span></div>
+          </div>
+        </div>
+        <div class="work-meta">
+          <span class="cat" data-en="Brand Identity · 2025" data-ar="هوية بصرية · ٢٠٢٥">Brand Identity · 2025</span>
+          <span class="yr">—</span>
+        </div>
+        <h3 class="work-title" data-en="A field guide for a quiet <em>fragrance</em> house." data-ar="دليل ميداني لبيت <em>عطور</em> هادئ.">A field guide for a quiet <em>fragrance</em> house.</h3>
+        <p class="work-client" data-en="Confidential client" data-ar="عميل سرّي">Confidential client</p>
+      </a>
+
+      <a class="work-card reveal" href="project.html">
+        <div class="work-thumb">
+          <div class="work-thumb-inner">
+            <div class="work-placeholder"><span class="num-lg">02</span></div>
+          </div>
+        </div>
+        <div class="work-meta">
+          <span class="cat" data-en="Product · UI/UX" data-ar="منتج · واجهة">Product · UI/UX</span>
+          <span class="yr">—</span>
+        </div>
+        <h3 class="work-title" data-en="An <em>operating system</em> for a private investment desk." data-ar="نظام <em>تشغيل</em> لمكتب استثمار خاص.">An <em>operating system</em> for a private investment desk.</h3>
+        <p class="work-client" data-en="Confidential client" data-ar="عميل سرّي">Confidential client</p>
+      </a>
+
+      <a class="work-card reveal" href="project.html">
+        <div class="work-thumb">
+          <div class="work-thumb-inner">
+            <div class="work-placeholder"><span class="num-lg">03</span></div>
+          </div>
+        </div>
+        <div class="work-meta">
+          <span class="cat" data-en="Film · Direction" data-ar="فيلم · إدارة فنية">Film · Direction</span>
+          <span class="yr">—</span>
+        </div>
+        <h3 class="work-title" data-en="A two-minute portrait of a <em>fourth-generation</em> ceramicist." data-ar="بورتريه من دقيقتين عن خزّاف من الجيل <em>الرابع</em>.">A two-minute portrait of a <em>fourth-generation</em> ceramicist.</h3>
+        <p class="work-client" data-en="Confidential client" data-ar="عميل سرّي">Confidential client</p>
+      </a>
+
+      <a class="work-card reveal" href="project.html">
+        <div class="work-thumb">
+          <div class="work-thumb-inner">
+            <div class="work-placeholder"><span class="num-lg">04</span></div>
+          </div>
+        </div>
+        <div class="work-meta">
+          <span class="cat" data-en="Editorial · Print" data-ar="تحريري · مطبوع">Editorial · Print</span>
+          <span class="yr">—</span>
+        </div>
+        <h3 class="work-title" data-en="A 220-page <em>annual report</em> that wasn't dreaded." data-ar="تقرير <em>سنوي</em> من ٢٢٠ صفحة لم يكن مُمِلاً.">A 220-page <em>annual report</em> that wasn't dreaded.</h3>
+        <p class="work-client" data-en="Confidential client" data-ar="عميل سرّي">Confidential client</p>
+      </a>
+    </div>
+
+    <div style="display:flex; justify-content:center; margin-top:90px;" class="reveal">
+      <a href="work.html" class="btn">
+        <span data-en="The full archive" data-ar="الأرشيف الكامل">The full archive</span>
+        <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="process sec">
+  <div class="shell">
+    <div class="sec-head">
+      <div class="index reveal" data-en="(04 / Process)" data-ar="(٠٤ / المنهجية)">(04 / Process)</div>
+      <h2 class="reveal" data-en="Four phases. No theatrics." data-ar="أربع مراحل. بلا تكلّف.">Four phases. No theatrics.</h2>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <h4 data-en="Listen" data-ar="الإصغاء">Listen</h4>
+        <p data-en="Two weeks, sometimes three. We read everything you've ever published, talk to your team, and write back what we heard. Engagement begins when our written summary makes you feel understood." data-ar="أسبوعان، أحياناً ثلاثة. نقرأ كل ما نشرته من قبل، نتحدّث مع فريقك، ثم نكتب لك ما سمعناه. تبدأ علاقة العمل حين يجعلك ملخّصنا تشعر أنك مفهوم.">
+          Two weeks, sometimes three. We read everything you've ever published, talk to your team, and write back what we heard. Engagement begins when our written summary makes you feel understood.
+        </p>
+      </div>
+
+      <div class="process-step reveal">
+        <div class="step-num">02</div>
+        <h4 data-en="Frame" data-ar="التأطير">Frame</h4>
+        <p data-en="Before any visual moves, we write the problem. A single page. If we can't say it in a page, we don't understand it yet, and design won't save us." data-ar="قبل أي تحرّك بصري، نكتب المشكلة. صفحة واحدة. إن عجزنا عن قولها في صفحة، فنحن لم نفهمها بعد، ولن ينقذنا التصميم.">
+          Before any visual moves, we write the problem. A single page. If we can't say it in a page, we don't understand it yet, and design won't save us.
+        </p>
+      </div>
+
+      <div class="process-step reveal">
+        <div class="step-num">03</div>
+        <h4 data-en="Make" data-ar="الصُّنع">Make</h4>
+        <p data-en="The longest phase, and the one most agencies cut short. We present in person, in fewer rounds, with more conviction. Three directions, never seven." data-ar="المرحلة الأطول، وأكثر مرحلة تختصرها الاستوديوهات. نعرض حضورياً، بجولات أقل، وقناعة أكبر. ثلاثة اتجاهات، لا سبعة.">
+          The longest phase, and the one most agencies cut short. We present in person, in fewer rounds, with more conviction. Three directions, never seven.
+        </p>
+      </div>
+
+      <div class="process-step reveal">
+        <div class="step-num">04</div>
+        <h4 data-en="Hand off" data-ar="التسليم">Hand off</h4>
+        <p data-en="Documentation matters more than the launch. We leave behind a usable system — not a hero image and a Dropbox link — and we stay close for the first quarter after." data-ar="التوثيق أهم من الإطلاق. نُسلّم نظاماً قابلاً للاستخدام — لا صورة لافتة ورابط دروب بوكس — ونبقى قريبين خلال الربع الأول بعد التسليم.">
+          Documentation matters more than the launch. We leave behind a usable system — not a hero image and a Dropbox link — and we stay close for the first quarter after.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLIENTS ===== -->
+<section class="clients">
+  <div class="shell">
+    <div style="margin-bottom: 40px;">
+      <span class="eyebrow reveal" data-en="(05 / In good company)" data-ar="(٠٥ / بصحبة طيبة)">(05 / In good company)</span>
+    </div>
+  </div>
+  <div class="shell">
+    <div class="clients-grid reveal">
+      <div class="client-cell" data-en="Maison" data-ar="ميزون">Maison</div>
+      <div class="client-cell" data-en="Forsa <em>&amp;</em> Co." data-ar="فُرصة <em>&amp;</em> شركاؤه">Forsa <em>&amp;</em> Co.</div>
+      <div class="client-cell" data-en="Northbound" data-ar="نورث‑باوند">Northbound</div>
+      <div class="client-cell" data-en="<em>Sable</em>" data-ar="<em>سيبل</em>">Sable</div>
+      <div class="client-cell" data-en="Atelier 04" data-ar="أتيليه ٠٤">Atelier 04</div>
+      <div class="client-cell" data-en="Kalimat" data-ar="كلمات">Kalimat</div>
+      <div class="client-cell" data-en="Halycon" data-ar="هالسيون">Halycon</div>
+      <div class="client-cell" data-en="<em>Verre</em>" data-ar="<em>فيره</em>">Verre</div>
+      <div class="client-cell" data-en="Mizmar" data-ar="مزمار">Mizmar</div>
+      <div class="client-cell" data-en="Quartet" data-ar="كوارتيت">Quartet</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="shell">
+    <div class="cta-eyebrow eyebrow reveal" data-en="— Let's talk" data-ar="— تواصل معنا">— Let's talk</div>
+    <h2 class="cta-title reveal" data-en="Have a <em>project</em>?<br/>So do we." data-ar="لديك <em>مشروع</em>؟<br/>ونحن كذلك.">
+      Have a <em>project</em>?<br/>So do we.
+    </h2>
+    <div class="cta-actions reveal">
+      <a href="contact.html" class="btn solid">
+        <span data-en="Start a conversation" data-ar="ابدأ المحادثة">Start a conversation</span>
+        <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg>
+      </a>
+      <a href="mailto:hello@whiterose.studio" class="btn">hello@whiterose.studio</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3 data-en="A studio for the <em>second</em> look." data-ar="استوديو يصنع للنظرة <em>الثانية</em>.">A studio for the <em>second</em> look.</h3>
+        <p data-en="White Rose is an independent creative practice based in Jeddah, working with clients globally. Available for select engagements per quarter." data-ar="وايت روز استوديو إبداعي مستقل في جدّة، يعمل مع عملاء حول العالم. مساحته محدودة لمشاريع مختارة كل ربع سنة.">
+          White Rose is an independent creative practice based in Jeddah, working with clients globally. Available for select engagements per quarter.
+        </p>
+      </div>
+
+      <div>
+        <h5 data-en="Studio" data-ar="الاستوديو">Studio</h5>
+        <ul>
+          <li><a href="studio.html" data-en="About" data-ar="عنّا">About</a></li>
+          <li><a href="services.html" data-en="Services" data-ar="الخدمات">Services</a></li>
+          <li><a href="work.html" data-en="Work" data-ar="الأعمال">Work</a></li>
+          <li><a href="contact.html" data-en="Contact" data-ar="التواصل">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 data-en="Contact" data-ar="التواصل">Contact</h5>
+        <ul>
+          <li><a href="mailto:hello@whiterose.studio">hello@whiterose.studio</a></li>
+          <li><a href="mailto:work@whiterose.studio">work@whiterose.studio</a></li>
+          <li><span data-en="Jeddah, KSA" data-ar="جدّة، السعودية">Jeddah, KSA</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 data-en="Elsewhere" data-ar="حسابات أخرى">Elsewhere</h5>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Behance</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">X / Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-mega" aria-hidden="true" data-en="White <em>Rose</em>" data-ar="وايت <em>روز</em>">White <em>Rose</em></div>
+
+    <div class="footer-bottom">
+      <small data-en="© 2026 White Rose Studio. All rights reserved." data-ar="© ٢٠٢٦ وايت روز ستوديو. جميع الحقوق محفوظة.">© 2026 White Rose Studio. All rights reserved.</small>
+      <div style="display:flex; gap:24px;">
+        <a class="link-u" href="#" style="font-size:12px;" data-en="Privacy" data-ar="الخصوصية">Privacy</a>
+        <a class="link-u" href="#" style="font-size:12px;" data-en="Terms" data-ar="الشروط">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/core.js"></script>
+<script>
+  function tick() {
+    const d = new Date();
+    const h = String(d.getHours()).padStart(2,'0');
+    const m = String(d.getMinutes()).padStart(2,'0');
+    const s = String(d.getSeconds()).padStart(2,'0');
+    const el = document.getElementById('clock');
+    if (el) el.textContent = `${h}:${m}:${s} AST`;
+  }
+  setInterval(tick, 1000); tick();
+</script>
+</body>
+</html>

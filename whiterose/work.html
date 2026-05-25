@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Work — White Rose</title>
+<link rel="stylesheet" href="css/core.css" />
+<link rel="stylesheet" href="css/site.css" />
+<link rel="icon" href="assets/logo.png" type="image/png" />
+<style>
+  .archive {
+    border-top: 1px solid var(--rule);
+    padding: 60px 0 120px;
+  }
+  .archive-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .filter-pill {
+    padding: 8px 16px;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    transition: all 0.3s var(--ease-out);
+    color: var(--fg-muted);
+  }
+  [dir="rtl"] .filter-pill { font-family: var(--f-arabic); letter-spacing: 0; text-transform: none; font-size: 13px; }
+  .filter-pill.active, .filter-pill:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+  .archive-row {
+    display: grid;
+    grid-template-columns: 60px 1.4fr 1fr 1fr 100px;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: center;
+    transition: padding 0.5s var(--ease-out), background 0.5s var(--ease-out);
+    cursor: pointer;
+    position: relative;
+  }
+  [dir="rtl"] .archive-row { grid-template-columns: 100px 1fr 1fr 1.4fr 60px; }
+  .archive-row:hover { padding: 44px 16px; background: var(--bg-alt); }
+  .archive-row .a-num { font-family: var(--f-mono); font-size: 12px; color: var(--fg-muted); }
+  [dir="rtl"] .archive-row .a-num { font-family: var(--f-arabic); }
+  .archive-row .a-title {
+    font-family: var(--f-display);
+    font-size: clamp(20px, 2vw, 30px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .archive-row .a-title em { font-style: italic; font-weight: 300; }
+  [dir="rtl"] .archive-row .a-title { font-family: var(--f-arabic); font-weight: 500; line-height: 1.4; letter-spacing: 0; }
+  .archive-row .a-client { font-size: 13px; color: var(--fg-muted); }
+  .archive-row .a-cat { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-muted); }
+  [dir="rtl"] .archive-row .a-cat { font-family: var(--f-arabic); letter-spacing: 0; text-transform: none; font-size: 13px; }
+  .archive-row .a-year { font-family: var(--f-mono); font-size: 13px; text-align: right; }
+  [dir="rtl"] .archive-row .a-year { text-align: left; }
+
+  /* Hover preview */
+  .archive-preview {
+    position: fixed;
+    pointer-events: none;
+    width: 280px;
+    aspect-ratio: 4/5;
+    z-index: 50;
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.3s var(--ease-out), transform 0.4s var(--ease-out);
+    background: var(--ink);
+    overflow: hidden;
+  }
+  .archive-preview.show { opacity: 1; transform: scale(1); }
+  .archive-preview .work-placeholder { width: 100%; height: 100%; }
+
+  @media (max-width: 880px) {
+    .archive-row, [dir="rtl"] .archive-row { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
+    .archive-row .a-num { display: none; }
+    .archive-row .a-year { text-align: left; }
+    .archive-row:hover { padding: 24px 0; background: transparent; }
+  }
+</style>
+</head>
+<body class="grain">
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="shell nav-inner">
+    <a href="index.html" class="brand" aria-label="White Rose">
+      <span class="brand-mark"><img src="assets/logo.png" alt="" /></span>
+      <span class="brand-text" data-en="White Rose" data-ar="وايت روز">White Rose</span>
+    </a>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" data-en="Index" data-ar="الرئيسية">Index</a></li>
+        <li><a href="work.html" class="active" data-en="Work" data-ar="الأعمال">Work</a></li>
+        <li><a href="services.html" data-en="Services" data-ar="الخدمات">Services</a></li>
+        <li><a href="studio.html" data-en="Studio" data-ar="الاستوديو">Studio</a></li>
+        <li><a href="contact.html" data-en="Contact" data-ar="التواصل">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle" aria-label="Toggle language">
+        <span class="a active">EN</span><span class="sep">/</span><span class="b">ع</span>
+      </button>
+      <a href="login.html" class="btn" style="padding:10px 18px;font-size:12px;" data-en="Client portal" data-ar="بوابة العميل">Client portal</a>
+      <button class="menu-btn" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <nav>
+    <a href="index.html" data-en="Index" data-ar="الرئيسية">Index</a>
+    <a href="work.html" data-en="Work" data-ar="الأعمال">Work</a>
+    <a href="services.html" data-en="Services" data-ar="الخدمات">Services</a>
+    <a href="studio.html" data-en="Studio" data-ar="الاستوديو">Studio</a>
+    <a href="contact.html" data-en="Contact" data-ar="التواصل">Contact</a>
+  </nav>
+</div>
+
+<!-- ===== PAGE HEAD ===== -->
+<section class="page-head">
+  <div class="shell">
+    <div class="crumbs reveal">
+      <span data-en="Index" data-ar="الرئيسية">Index</span>
+      <span>/</span>
+      <span data-en="Archive" data-ar="الأرشيف">Archive</span>
+    </div>
+    <h1 class="reveal" data-en="Selected <em>work</em>, recent first." data-ar="<em>أعمال</em> مختارة، الأحدث أولاً.">Selected <em>work</em>, recent first.</h1>
+    <p class="lede reveal" data-en="A representative cross-section across brand identity, product, motion, and editorial. Client names are withheld where confidentiality applies. Detail decks available on request." data-ar="عيّنة تمثيلية تغطّي الهوية البصرية والمنتجات والموشن والتحرير. تُحجب أسماء العملاء حيث تقتضي السرّية. ملفّات التفاصيل متاحة عند الطلب.">
+      A representative cross-section across brand identity, product, motion, and editorial. Client names are withheld where confidentiality applies. Detail decks available on request.
+    </p>
+  </div>
+</section>
+
+<!-- ===== ARCHIVE LIST ===== -->
+<section class="archive">
+  <div class="shell">
+    <div class="archive-filters">
+      <button class="filter-pill active" data-filter="all" data-en="All" data-ar="الكل">All</button>
+      <button class="filter-pill" data-filter="brand" data-en="Brand identity" data-ar="الهوية البصرية">Brand identity</button>
+      <button class="filter-pill" data-filter="product" data-en="Product · UI/UX" data-ar="منتج · واجهة">Product · UI/UX</button>
+      <button class="filter-pill" data-filter="motion" data-en="Motion · Film" data-ar="موشن · فيلم">Motion · Film</button>
+      <button class="filter-pill" data-filter="editorial" data-en="Editorial · Print" data-ar="تحريري · مطبوع">Editorial · Print</button>
+      <button class="filter-pill" data-filter="direction" data-en="Direction" data-ar="إدارة فنية">Direction</button>
+    </div>
+
+    <div class="archive-list" id="archiveList">
+      <a class="archive-row" href="project.html" data-cat="brand" data-thumb="01">
+        <span class="a-num">N° 012</span>
+        <span class="a-title" data-en="A field guide for a quiet <em>fragrance</em> house" data-ar="دليل ميداني لبيت <em>عطور</em> هادئ">A field guide for a quiet <em>fragrance</em> house</span>
+        <span class="a-client" data-en="Confidential" data-ar="عميل سرّي">Confidential</span>
+        <span class="a-cat" data-en="Brand Identity" data-ar="الهوية البصرية">Brand Identity</span>
+        <span class="a-year">2025</span>
+      </a>
+      <a class="archive-row" href="project.html" data-cat="product" data-thumb="02">
+        <span class="a-num">N° 011</span>
+        <span class="a-title" data-en="An <em>operating system</em> for a private investment desk" data-ar="نظام <em>تشغيل</em> لمكتب استثمار خاص">An <em>operating system</em> for a private investment desk</span>
+        <span class="a-client" data-en="Confidential" data-ar="عميل سرّي">Confidential</span>
+        <span class="a-cat" data-en="Product · UI/UX" data-ar="منتج · واجهة">Product · UI/UX</span>
+        <span class="a-year">2025</span>
+      </a>
+      <a class="archive-row" href="project.html" data-cat="motion" data-thumb="03">
+        <span class="a-num">N° 010</span>
+        <span class="a-title" data-en="A two-minute portrait of a <em>fourth-generation</em> ceramicist" data-ar="بورتريه دقيقتين عن خزّاف من الجيل <em>الرابع</em>">A two-minute portrait of a <em>fourth-generation</em> ceramicist</span>
+        <span class="a-client" data-en="Confidential" data-ar="عميل سرّي">Confidential</span>
+        <span class="a-cat" data-en="Film · Direction" data-ar="فيلم · إدارة">Film · Direction</span>
+        <span class="a-year">2025</span>
+      </a>
+      <a class="archive-row" href="project.html" data-cat="editorial" data-thumb="04">
+        <span class="a-num">N° 009</span>
+        <span class="a-title" data-en="A 220-page <em>annual report</em> that wasn't dreaded" data-ar="تقرير <em>سنوي</em> من ٢٢٠ صفحة لم يكن مُمِلاً">A 220-page <em>annual report</em> that wasn't dreaded</span>
+        <span class="a-client" data-en="Confidential" data-ar="عميل سرّي">Confidential</span>
+        <span class="a-cat" data-en="Editorial · Print" data-ar="تحريري · مطبوع">Editorial · Print</span>
+        <span class="a-year">2024</span>
+      </a>
+      <a class="archive-row" href="project.html" data-cat="brand" data-thumb="05">
+        <span class="a-num">N° 008</span>
+        <span class="a-title" data-en="<em>Wordmark</em> and system for a private library" data-ar="<em>شعار</em> ونظام لمكتبة خاصة"><em>Wordmark</em> and system for a private library</span>
+        <span class="a-client" data-en="Maison Privée" data-ar="ميزون پريڤي">Maison Privée</span>
+        <span class="a-cat" data-en="Brand Identity" data-ar="الهوية البصرية">Brand Identity</span>
+        <span class="a-year">2024</span>
+      </a>
+      <a class="archive-row" href="project.html" data-cat="direction" data-thumb="06">
+        <span class="a-num">N° 007</span>
+        <span class="a-title" data-en="A <em>three-season</em> campaign for a slow-fashion atelier" data-ar="حملة <em>ثلاثة مواسم</em> لأتيليه أزياء هادئ">A <em>three-season</em> campaign for a slow-fashion atelier</span>
+        <span class="a-client" data-en="Atelier 04" data-ar="أتيليه ٠٤">Atelier 04</span>
+        <span class="a-cat" data-en="Direction" data-ar="إدارة فنية">Direction</span>
+        <span class="a-year">2024</span>
+      </a>
+      <a class="archive-row" href="project.html" data-cat="product" data-thumb="07">
+        <span class="a-num">N° 006</span>
+        <span class="a-title" data-en="Mobile <em>banking</em> for people who hate mobile banking" data-ar="تطبيق <em>بنكي</em> لمن يكرهون التطبيقات البنكية">Mobile <em>banking</em> for people who hate mobile banking</span>
+        <span class="a-client" data-en="Northbound" data-ar="نورث‑باوند">Northbound</span>
+        <span class="a-cat" data-en="Product · UI/UX" data-ar="منتج · واجهة">Product · UI/UX</span>
+        <span class="a-year">2024</span>
+      </a>
+      <a class="archive-row" href="project.html" data-cat="motion" data-thumb="08">
+        <span class="a-num">N° 005</span>
+        <span class="a-title" data-en="<em>Title sequences</em> for a documentary series on craft" data-ar="<em>تترات افتتاحية</em> لسلسلة وثائقية عن الحِرَف"><em>Title sequences</em> for a documentary series on craft</span>
+        <span class="a-client" data-en="Kalimat" data-ar="كلمات">Kalimat</span>
+        <span class="a-cat" data-en="Motion" data-ar="موشن">Motion</span>
+        <span class="a-year">2023</span>
+      </a>
+      <a class="archive-row" href="project.html" data-cat="brand" data-thumb="09">
+        <span class="a-num">N° 004</span>
+        <span class="a-title" data-en="Renaming and re-launching a <em>second-generation</em> hospitality group" data-ar="إعادة تسمية وإطلاق مجموعة ضيافة من <em>الجيل الثاني</em>">Renaming and re-launching a <em>second-generation</em> hospitality group</span>
+        <span class="a-client" data-en="Mizmar" data-ar="مزمار">Mizmar</span>
+        <span class="a-cat" data-en="Brand Identity" data-ar="الهوية البصرية">Brand Identity</span>
+        <span class="a-year">2023</span>
+      </a>
+      <a class="archive-row" href="project.html" data-cat="editorial" data-thumb="10">
+        <span class="a-num">N° 003</span>
+        <span class="a-title" data-en="A <em>quarterly</em> for a private research foundation" data-ar="دورية <em>فصلية</em> لمؤسسة بحثية خاصة">A <em>quarterly</em> for a private research foundation</span>
+        <span class="a-client" data-en="Halycon Institute" data-ar="معهد هالسيون">Halycon Institute</span>
+        <span class="a-cat" data-en="Editorial" data-ar="تحريري">Editorial</span>
+        <span class="a-year">2023</span>
+      </a>
+      <a class="archive-row" href="project.html" data-cat="product" data-thumb="11">
+        <span class="a-num">N° 002</span>
+        <span class="a-title" data-en="A <em>writing app</em> with opinions about prose" data-ar="تطبيق <em>كتابة</em> له رأي في النثر">A <em>writing app</em> with opinions about prose</span>
+        <span class="a-client" data-en="Verre" data-ar="فيره">Verre</span>
+        <span class="a-cat" data-en="Product · UI/UX" data-ar="منتج · واجهة">Product · UI/UX</span>
+        <span class="a-year">2023</span>
+      </a>
+      <a class="archive-row" href="project.html" data-cat="brand" data-thumb="12">
+        <span class="a-num">N° 001</span>
+        <span class="a-title" data-en="An identity that did <em>not</em> need a manifesto" data-ar="هوية <em>لم</em> تحتج إلى بيان">An identity that did <em>not</em> need a manifesto</span>
+        <span class="a-client" data-en="Sable Studio" data-ar="ستوديو سيبل">Sable Studio</span>
+        <span class="a-cat" data-en="Brand Identity" data-ar="الهوية البصرية">Brand Identity</span>
+        <span class="a-year">2023</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="archive-preview" id="preview">
+    <div class="work-placeholder"><span class="num-lg" id="previewNum">01</span></div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="shell">
+    <div class="cta-eyebrow eyebrow reveal" data-en="— Available for select projects" data-ar="— متاحون لمشاريع مختارة">— Available for select projects</div>
+    <h2 class="cta-title reveal" data-en="Have a <em>project</em>?<br/>So do we." data-ar="لديك <em>مشروع</em>؟<br/>ونحن كذلك.">
+      Have a <em>project</em>?<br/>So do we.
+    </h2>
+    <div class="cta-actions reveal">
+      <a href="contact.html" class="btn solid">
+        <span data-en="Start a conversation" data-ar="ابدأ المحادثة">Start a conversation</span>
+        <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3 data-en="A studio for the <em>second</em> look." data-ar="استوديو يصنع للنظرة <em>الثانية</em>.">A studio for the <em>second</em> look.</h3>
+        <p data-en="White Rose is an independent creative practice based in Jeddah, working with clients globally." data-ar="وايت روز استوديو إبداعي مستقل في جدّة، يعمل مع عملاء حول العالم.">White Rose is an independent creative practice based in Jeddah, working with clients globally.</p>
+      </div>
+      <div>
+        <h5 data-en="Studio" data-ar="الاستوديو">Studio</h5>
+        <ul>
+          <li><a href="studio.html" data-en="About" data-ar="عنّا">About</a></li>
+          <li><a href="services.html" data-en="Services" data-ar="الخدمات">Services</a></li>
+          <li><a href="work.html" data-en="Work" data-ar="الأعمال">Work</a></li>
+          <li><a href="contact.html" data-en="Contact" data-ar="التواصل">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-en="Contact" data-ar="التواصل">Contact</h5>
+        <ul>
+          <li><a href="mailto:hello@whiterose.studio">hello@whiterose.studio</a></li>
+          <li><span data-en="Jeddah, KSA" data-ar="جدّة، السعودية">Jeddah, KSA</span></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-en="Elsewhere" data-ar="حسابات أخرى">Elsewhere</h5>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Behance</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-mega" aria-hidden="true" data-en="White <em>Rose</em>" data-ar="وايت <em>روز</em>">White <em>Rose</em></div>
+    <div class="footer-bottom">
+      <small data-en="© 2026 White Rose Studio." data-ar="© ٢٠٢٦ وايت روز ستوديو.">© 2026 White Rose Studio.</small>
+    </div>
+  </div>
+</footer>
+
+<script src="js/core.js"></script>
+<script>
+  // Filter
+  document.querySelectorAll('.filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.archive-row').forEach(row => {
+        const show = f === 'all' || row.dataset.cat === f;
+        row.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // Hover preview
+  const preview = document.getElementById('preview');
+  const previewNum = document.getElementById('previewNum');
+  let mx = 0, my = 0;
+
+  document.querySelectorAll('.archive-row').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      previewNum.textContent = row.dataset.thumb;
+      preview.classList.add('show');
+    });
+    row.addEventListener('mouseleave', () => {
+      preview.classList.remove('show');
+    });
+  });
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    const isRTL = document.documentElement.dir === 'rtl';
+    const offsetX = isRTL ? -300 : 20;
+    preview.style.left = (mx + offsetX) + 'px';
+    preview.style.top = (my - 180) + 'px';
+  });
+</script>
+</body>
+</html>

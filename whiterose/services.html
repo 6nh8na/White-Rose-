@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Services — White Rose</title>
+<link rel="stylesheet" href="css/core.css" />
+<link rel="stylesheet" href="css/site.css" />
+<link rel="icon" href="assets/logo.png" type="image/png" />
+<style>
+  .svc-detail {
+    border-top: 1px solid var(--rule);
+    padding: clamp(80px, 12vh, 140px) 0;
+    position: relative;
+  }
+  .svc-detail:nth-child(even) { background: var(--bg-alt); }
+
+  .svc-detail-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .svc-detail-grid .lhs {
+    position: sticky;
+    top: 100px;
+  }
+  .svc-detail-grid .lhs .num-xl {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: 100px;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 14px;
+  }
+  .svc-detail-grid .lhs .lab {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  [dir="rtl"] .svc-detail-grid .lhs .lab { font-family: var(--f-arabic); letter-spacing: 0; text-transform: none; font-size: 13px; }
+
+  .svc-detail h3 {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(40px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin-bottom: 30px;
+  }
+  .svc-detail h3 em { font-style: italic; }
+  [dir="rtl"] .svc-detail h3 { font-family: var(--f-arabic); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
+
+  .svc-detail p.lede-svc {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--fg);
+    margin-bottom: 40px;
+    max-width: 720px;
+  }
+  [dir="rtl"] .svc-detail p.lede-svc { font-size: 20px; line-height: 1.8; }
+
+  .svc-detail .deliverables {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 720px;
+  }
+  .svc-detail .deliverables h5 {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+  [dir="rtl"] .svc-detail .deliverables h5 { font-family: var(--f-arabic); letter-spacing: 0; text-transform: none; font-size: 13px; }
+  .svc-detail .deliverables ul { list-style: none; }
+  .svc-detail .deliverables li {
+    padding: 7px 0;
+    font-size: 14px;
+    color: var(--fg-muted);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .svc-detail .deliverables li::before {
+    content: '—';
+    color: var(--rule-strong);
+  }
+  [dir="rtl"] .svc-detail .deliverables li { font-size: 15px; }
+
+  @media (max-width: 880px) {
+    .svc-detail-grid { grid-template-columns: 1fr; gap: 30px; }
+    .svc-detail-grid .lhs { position: static; }
+    .svc-detail .deliverables { grid-template-columns: 1fr; }
+  }
+
+  /* Engagement */
+  .engage {
+    padding: 120px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .engage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    margin-top: 60px;
+  }
+  .engage-card {
+    border: 1px solid var(--rule-strong);
+    padding: 40px 32px;
+    transition: all 0.5s var(--ease-out);
+    position: relative;
+  }
+  .engage-card.feat { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .engage-card:hover { transform: translateY(-4px); }
+
+  .engage-card .lab { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; margin-bottom: 20px; display: block; }
+  [dir="rtl"] .engage-card .lab { font-family: var(--f-arabic); letter-spacing: 0; text-transform: none; font-size: 13px; }
+  .engage-card h4 {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: 42px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .engage-card h4 em { font-style: italic; }
+  [dir="rtl"] .engage-card h4 { font-family: var(--f-arabic); font-weight: 400; }
+  .engage-card .from {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    opacity: 0.8;
+    margin-bottom: 30px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid currentColor;
+    border-color: rgba(127,127,127,0.2);
+  }
+  [dir="rtl"] .engage-card .from { font-family: var(--f-arabic); }
+  .engage-card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; }
+  .engage-card li { font-size: 13px; opacity: 0.85; display: flex; gap: 10px; }
+  .engage-card li::before { content: '·'; }
+  [dir="rtl"] .engage-card li { font-size: 14px; line-height: 1.7; }
+
+  @media (max-width: 880px) {
+    .engage-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="grain">
+
+<header class="nav">
+  <div class="shell nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><img src="assets/logo.png" alt="" /></span>
+      <span class="brand-text" data-en="White Rose" data-ar="وايت روز">White Rose</span>
+    </a>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" data-en="Index" data-ar="الرئيسية">Index</a></li>
+        <li><a href="work.html" data-en="Work" data-ar="الأعمال">Work</a></li>
+        <li><a href="services.html" class="active" data-en="Services" data-ar="الخدمات">Services</a></li>
+        <li><a href="studio.html" data-en="Studio" data-ar="الاستوديو">Studio</a></li>
+        <li><a href="contact.html" data-en="Contact" data-ar="التواصل">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle"><span class="a active">EN</span><span class="sep">/</span><span class="b">ع</span></button>
+      <a href="login.html" class="btn" style="padding:10px 18px;font-size:12px;" data-en="Client portal" data-ar="بوابة العميل">Client portal</a>
+      <button class="menu-btn"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <nav>
+    <a href="index.html" data-en="Index" data-ar="الرئيسية">Index</a>
+    <a href="work.html" data-en="Work" data-ar="الأعمال">Work</a>
+    <a href="services.html" data-en="Services" data-ar="الخدمات">Services</a>
+    <a href="studio.html" data-en="Studio" data-ar="الاستوديو">Studio</a>
+    <a href="contact.html" data-en="Contact" data-ar="التواصل">Contact</a>
+  </nav>
+</div>
+
+<section class="page-head">
+  <div class="shell">
+    <div class="crumbs reveal">
+      <span data-en="Index" data-ar="الرئيسية">Index</span><span>/</span><span data-en="Services" data-ar="الخدمات">Services</span>
+    </div>
+    <h1 class="reveal" data-en="Six <em>practices</em>.<br/>Executed with care." data-ar="ستة <em>تخصصات</em>.<br/>نُتقنها بعناية.">Six <em>practices</em>.<br/>Executed with care.</h1>
+    <p class="lede reveal" data-en="We work narrow on purpose. Every discipline below is something we've practiced long enough to be reliable in, and short enough to still find interesting. We say no to good work outside this list." data-ar="عملنا ضيّق عن قصد. كل تخصص أدناه مارسناه بما يكفي لنكون موثوقين فيه، وقصير بما يكفي لنبقى مشدوهين به. نعتذر عن أعمال جيّدة لو كانت خارج هذه القائمة.">
+      We work narrow on purpose. Every discipline below is something we've practiced long enough to be reliable in, and short enough to still find interesting. We say no to good work outside this list.
+    </p>
+  </div>
+</section>
+
+<!-- ===== SERVICE 01 ===== -->
+<section class="svc-detail">
+  <div class="shell">
+    <div class="svc-detail-grid">
+      <div class="lhs reveal">
+        <div class="num-xl">01</div>
+        <span class="lab" data-en="Service" data-ar="خدمة">Service</span>
+      </div>
+      <div class="reveal">
+        <h3 data-en="Brand <em>Identity</em>" data-ar="الهوية <em>البصرية</em>">Brand <em>Identity</em></h3>
+        <p class="lede-svc" data-en="The full system, not just the logo. Naming, wordmark, type system, color discipline, photography direction, voice — and the long documents that make the identity actually usable by the people who inherit it five years from now." data-ar="النظام الكامل، لا الشعار فقط. التسمية، الشعار الكتابي، نظام الخطوط، انضباط الألوان، إدارة التصوير، نبرة الصوت — والوثائق التفصيلية التي تجعل الهوية قابلة للاستخدام بعد خمس سنوات من الآن.">
+          The full system, not just the logo. Naming, wordmark, type system, color discipline, photography direction, voice — and the long documents that make the identity actually usable by the people who inherit it five years from now.
+        </p>
+        <div class="deliverables">
+          <div>
+            <h5 data-en="Deliverables" data-ar="المخرجات">Deliverables</h5>
+            <ul>
+              <li data-en="Naming &amp; verbal identity" data-ar="التسمية والهوية اللفظية">Naming &amp; verbal identity</li>
+              <li data-en="Wordmark + counter-mark" data-ar="الشعار الكتابي والعلامة المضادة">Wordmark + counter-mark</li>
+              <li data-en="Type system + custom drawing" data-ar="نظام خطوط ورسم مخصص">Type system + custom drawing</li>
+              <li data-en="Color &amp; material palette" data-ar="لوحة الألوان والخامات">Color &amp; material palette</li>
+              <li data-en="Photography direction" data-ar="إدارة التصوير الفوتوغرافي">Photography direction</li>
+              <li data-en="Brand book (60–180 pp.)" data-ar="كتاب الهوية (٦٠–١٨٠ ص.)">Brand book (60–180 pp.)</li>
+            </ul>
+          </div>
+          <div>
+            <h5 data-en="Best for" data-ar="مناسبة لـ">Best for</h5>
+            <ul>
+              <li data-en="Founders renaming after a pivot" data-ar="مؤسسون يعيدون التسمية بعد تحوّل">Founders renaming after a pivot</li>
+              <li data-en="Houses inheriting a tired identity" data-ar="بيوت ورثت هوية متعبة">Houses inheriting a tired identity</li>
+              <li data-en="Premium brands lacking system" data-ar="علامات فاخرة بلا نظام">Premium brands lacking system</li>
+              <li data-en="Multi-brand groups needing parity" data-ar="مجموعات متعددة العلامات تحتاج اتساقاً">Multi-brand groups needing parity</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICE 02 ===== -->
+<section class="svc-detail">
+  <div class="shell">
+    <div class="svc-detail-grid">
+      <div class="lhs reveal">
+        <div class="num-xl">02</div>
+        <span class="lab" data-en="Service" data-ar="خدمة">Service</span>
+      </div>
+      <div class="reveal">
+        <h3 data-en="Graphic <em>Design</em>" data-ar="التصميم <em>الجرافيكي</em>">Graphic <em>Design</em></h3>
+        <p class="lede-svc" data-en="Editorial layouts, packaging, posters, campaigns, print. The slow craft of placing one thing next to another and meaning it. We take print seriously — paper, weight, fold, dust jacket — because the screen flattens everything else." data-ar="تصاميم تحريرية، تغليف، ملصقات، حملات، مطبوعات. حِرفة بطيئة لوضع شيء بجانب آخر بقصد. نأخذ المطبوع بجدّية — الورق، الوزن، الطيّ، الغلاف الخارجي — لأن الشاشة تُسطّح كل ما عداها.">
+          Editorial layouts, packaging, posters, campaigns, print. The slow craft of placing one thing next to another and meaning it. We take print seriously — paper, weight, fold, dust jacket — because the screen flattens everything else.
+        </p>
+        <div class="deliverables">
+          <div>
+            <h5 data-en="Deliverables" data-ar="المخرجات">Deliverables</h5>
+            <ul>
+              <li data-en="Annual reports &amp; books" data-ar="تقارير سنوية وكتب">Annual reports &amp; books</li>
+              <li data-en="Packaging systems" data-ar="أنظمة تغليف">Packaging systems</li>
+              <li data-en="Campaign layouts (OOH + print)" data-ar="تنفيذ حملات (طرق وطباعة)">Campaign layouts (OOH + print)</li>
+              <li data-en="Catalogs &amp; lookbooks" data-ar="كتالوجات ولوكبوك">Catalogs &amp; lookbooks</li>
+              <li data-en="Stationery + collateral" data-ar="مطبوعات مكتبية">Stationery + collateral</li>
+              <li data-en="Production supervision" data-ar="إشراف إنتاج">Production supervision</li>
+            </ul>
+          </div>
+          <div>
+            <h5 data-en="Best for" data-ar="مناسبة لـ">Best for</h5>
+            <ul>
+              <li data-en="Publishers, museums, foundations" data-ar="ناشرون، متاحف، مؤسسات">Publishers, museums, foundations</li>
+              <li data-en="Premium retail &amp; product lines" data-ar="تجزئة فاخرة وخطوط منتجات">Premium retail &amp; product lines</li>
+              <li data-en="Annual storytelling moments" data-ar="لحظات سرد سنوية">Annual storytelling moments</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICE 03 ===== -->
+<section class="svc-detail">
+  <div class="shell">
+    <div class="svc-detail-grid">
+      <div class="lhs reveal">
+        <div class="num-xl">03</div>
+        <span class="lab" data-en="Service" data-ar="خدمة">Service</span>
+      </div>
+      <div class="reveal">
+        <h3 data-en="Motion &amp; <em>Film</em>" data-ar="الموشن <em>والأفلام</em>">Motion &amp; <em>Film</em></h3>
+        <p class="lede-svc" data-en="Title sequences, brand films, social cutdowns, identity in motion. We treat editing as authorship — the same care given to a sentence, applied to the space between two frames. We direct and edit; we partner with the right DPs and composers per project." data-ar="تترات، أفلام للعلامات، نسخ مختصرة للسوشال، هوية تتحرّك. نتعامل مع المونتاج كتأليف — نفس العناية المُعطاة للجملة، نُطبّقها على الفراغ بين لقطتين. نُخرج ونُحرّر؛ ونتعاون مع مدير تصوير وموسيقيّ مناسبين لكل مشروع.">
+          Title sequences, brand films, social cutdowns, identity in motion. We treat editing as authorship — the same care given to a sentence, applied to the space between two frames. We direct and edit; we partner with the right DPs and composers per project.
+        </p>
+        <div class="deliverables">
+          <div>
+            <h5 data-en="Deliverables" data-ar="المخرجات">Deliverables</h5>
+            <ul>
+              <li data-en="Brand films (60s–4min)" data-ar="أفلام للعلامات (٦٠ث–٤د)">Brand films (60s–4min)</li>
+              <li data-en="Title sequences" data-ar="تترات افتتاحية">Title sequences</li>
+              <li data-en="Documentary shorts" data-ar="وثائقيات قصيرة">Documentary shorts</li>
+              <li data-en="Identity in motion specs" data-ar="مواصفات الهوية المتحرّكة">Identity in motion specs</li>
+              <li data-en="Social cutdowns" data-ar="نسخ سوشال مختصرة">Social cutdowns</li>
+            </ul>
+          </div>
+          <div>
+            <h5 data-en="Best for" data-ar="مناسبة لـ">Best for</h5>
+            <ul>
+              <li data-en="Brand films with longevity" data-ar="أفلام علامة طويلة العمر">Brand films with longevity</li>
+              <li data-en="Foundational moments" data-ar="لحظات تأسيسية">Foundational moments</li>
+              <li data-en="Documentary portraits" data-ar="بورتريهات وثائقية">Documentary portraits</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICE 04 ===== -->
+<section class="svc-detail">
+  <div class="shell">
+    <div class="svc-detail-grid">
+      <div class="lhs reveal">
+        <div class="num-xl">04</div>
+        <span class="lab" data-en="Service" data-ar="خدمة">Service</span>
+      </div>
+      <div class="reveal">
+        <h3 data-en="UI / <em>UX</em>" data-ar="تصميم <em>الواجهات</em>">UI / <em>UX</em></h3>
+        <p class="lede-svc" data-en="Product interfaces and digital experiences for software that respects the user. Frame by frame, state by state, with the same composition discipline we apply to a printed page. We design through to implementation hand-off and stay involved during build." data-ar="واجهات المنتجات الرقمية لبرامج تحترم المستخدم. شاشة بشاشة، حالة بحالة، بنفس انضباط التركيب الذي نُطبّقه على الصفحة المطبوعة. نُصمّم وصولاً إلى تسليم التنفيذ، ونبقى قريبين خلال البناء.">
+          Product interfaces and digital experiences for software that respects the user. Frame by frame, state by state, with the same composition discipline we apply to a printed page. We design through to implementation hand-off and stay involved during build.
+        </p>
+        <div class="deliverables">
+          <div>
+            <h5 data-en="Deliverables" data-ar="المخرجات">Deliverables</h5>
+            <ul>
+              <li data-en="Marketing &amp; product sites" data-ar="مواقع تسويق ومنتجات">Marketing &amp; product sites</li>
+              <li data-en="Web &amp; mobile applications" data-ar="تطبيقات ويب وجوال">Web &amp; mobile applications</li>
+              <li data-en="Design systems &amp; tokens" data-ar="أنظمة تصميم ووحدات">Design systems &amp; tokens</li>
+              <li data-en="Information architecture" data-ar="هندسة المعلومات">Information architecture</li>
+              <li data-en="Prototyping &amp; flows" data-ar="نماذج ومسارات">Prototyping &amp; flows</li>
+              <li data-en="Build supervision" data-ar="إشراف على التنفيذ">Build supervision</li>
+            </ul>
+          </div>
+          <div>
+            <h5 data-en="Best for" data-ar="مناسبة لـ">Best for</h5>
+            <ul>
+              <li data-en="Pre-IPO SaaS" data-ar="شركات سَاس قبل الطرح">Pre-IPO SaaS</li>
+              <li data-en="Funds &amp; investment platforms" data-ar="صناديق ومنصات استثمار">Funds &amp; investment platforms</li>
+              <li data-en="Members-only platforms" data-ar="منصات للأعضاء">Members-only platforms</li>
+              <li data-en="Tools founders use themselves" data-ar="أدوات يستخدمها المؤسّسون أنفسهم">Tools founders use themselves</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICE 05 ===== -->
+<section class="svc-detail">
+  <div class="shell">
+    <div class="svc-detail-grid">
+      <div class="lhs reveal">
+        <div class="num-xl">05</div>
+        <span class="lab" data-en="Service" data-ar="خدمة">Service</span>
+      </div>
+      <div class="reveal">
+        <h3 data-en="Creative <em>Direction</em>" data-ar="الإدارة <em>الفنية</em>">Creative <em>Direction</em></h3>
+        <p class="lede-svc" data-en="For teams that already have the talent and the budget — and need someone to hold the line on quality across campaigns, seasons, and territories. Engagements are quarterly retainers; we sit in your reviews and write a single page back each Friday." data-ar="للفرق التي تملك المواهب والميزانية — وتحتاج من يضبط مستوى الجودة عبر الحملات والمواسم والأسواق. التعاقدات بنظام احتفاظ ربع‑سنوي؛ نحضر مراجعاتك ونكتب صفحة واحدة كل جمعة.">
+          For teams that already have the talent and the budget — and need someone to hold the line on quality across campaigns, seasons, and territories. Engagements are quarterly retainers; we sit in your reviews and write a single page back each Friday.
+        </p>
+        <div class="deliverables">
+          <div>
+            <h5 data-en="Deliverables" data-ar="المخرجات">Deliverables</h5>
+            <ul>
+              <li data-en="Quarterly direction memos" data-ar="مذكرات إدارة فنية ربع‑سنوية">Quarterly direction memos</li>
+              <li data-en="Weekly written critique" data-ar="نقد أسبوعي مكتوب">Weekly written critique</li>
+              <li data-en="Campaign &amp; season oversight" data-ar="إشراف على الحملات والمواسم">Campaign &amp; season oversight</li>
+              <li data-en="Talent &amp; vendor curation" data-ar="انتقاء الموردين والمواهب">Talent &amp; vendor curation</li>
+            </ul>
+          </div>
+          <div>
+            <h5 data-en="Best for" data-ar="مناسبة لـ">Best for</h5>
+            <ul>
+              <li data-en="In-house teams of 8–40" data-ar="فرق داخلية من ٨–٤٠">In-house teams of 8–40</li>
+              <li data-en="Brands at $30M+ topline" data-ar="علامات بإيراد ٣٠ مليون+">Brands at $30M+ topline</li>
+              <li data-en="Multi-market hospitality" data-ar="ضيافة متعددة الأسواق">Multi-market hospitality</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICE 06 ===== -->
+<section class="svc-detail">
+  <div class="shell">
+    <div class="svc-detail-grid">
+      <div class="lhs reveal">
+        <div class="num-xl">06</div>
+        <span class="lab" data-en="Service" data-ar="خدمة">Service</span>
+      </div>
+      <div class="reveal">
+        <h3 data-en="Content &amp; <em>Marketing</em>" data-ar="المحتوى <em>والتسويق</em>">Content &amp; <em>Marketing</em></h3>
+        <p class="lede-svc" data-en="Editorial-grade content that earns attention because it deserves it. We write, art-direct, and produce — long-form essays, video portraits, photo features, newsletters. Marketing as publishing, not as performance." data-ar="محتوى بمستوى تحريري يستحقّ الانتباه. نكتب، نُدير فنياً، ونُنتج — مقالات طويلة، بورتريهات فيديو، مقالات مصوّرة، نشرات. التسويق كنشر، لا كأداء.">
+          Editorial-grade content that earns attention because it deserves it. We write, art-direct, and produce — long-form essays, video portraits, photo features, newsletters. Marketing as publishing, not as performance.
+        </p>
+        <div class="deliverables">
+          <div>
+            <h5 data-en="Deliverables" data-ar="المخرجات">Deliverables</h5>
+            <ul>
+              <li data-en="Editorial strategy" data-ar="استراتيجية تحريرية">Editorial strategy</li>
+              <li data-en="Long-form features &amp; essays" data-ar="مقالات وروايات طويلة">Long-form features &amp; essays</li>
+              <li data-en="Newsletter design + writing" data-ar="تصميم وكتابة نشرات">Newsletter design + writing</li>
+              <li data-en="Photo &amp; video features" data-ar="موضوعات مصوّرة وفيديو">Photo &amp; video features</li>
+              <li data-en="Quarterly content calendar" data-ar="تقويم محتوى ربع‑سنوي">Quarterly content calendar</li>
+            </ul>
+          </div>
+          <div>
+            <h5 data-en="Best for" data-ar="مناسبة لـ">Best for</h5>
+            <ul>
+              <li data-en="Founders with a point of view" data-ar="مؤسّسون لديهم وجهة نظر">Founders with a point of view</li>
+              <li data-en="Studios with archives to publish" data-ar="استوديوهات لديها أرشيف للنشر">Studios with archives to publish</li>
+              <li data-en="Audiences earned, not paid" data-ar="جمهور مكتسب لا مدفوع">Audiences earned, not paid</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ENGAGEMENT MODELS ===== -->
+<section class="engage">
+  <div class="shell">
+    <div class="sec-head">
+      <div class="index reveal" data-en="(07 / Engagements)" data-ar="(٠٧ / نماذج التعاقد)">(07 / Engagements)</div>
+      <h2 class="reveal" data-en="Three ways to <em>work</em> together." data-ar="ثلاث طُرق <em>للعمل</em> معاً.">Three ways to <em>work</em> together.</h2>
+    </div>
+
+    <div class="engage-grid">
+      <div class="engage-card reveal">
+        <span class="lab" data-en="01 — Project" data-ar="٠١ — مشروع">01 — Project</span>
+        <h4 data-en="Fixed <em>scope</em>" data-ar="نطاق <em>محدّد</em>">Fixed <em>scope</em></h4>
+        <div class="from" data-en="From SAR 80,000" data-ar="ابتداءً من ٨٠,٠٠٠ ر.س.">From SAR 80,000</div>
+        <ul>
+          <li data-en="Single deliverable engagement" data-ar="تعاقد على مخرج واحد">Single deliverable engagement</li>
+          <li data-en="Clear scope, fixed timeline" data-ar="نطاق واضح، جدول ثابت">Clear scope, fixed timeline</li>
+          <li data-en="3 review cycles" data-ar="٣ جولات مراجعة">3 review cycles</li>
+          <li data-en="8–14 weeks" data-ar="٨–١٤ أسبوعاً">8–14 weeks</li>
+        </ul>
+      </div>
+
+      <div class="engage-card feat reveal">
+        <span class="lab" data-en="02 — Partnership" data-ar="٠٢ — شراكة">02 — Partnership</span>
+        <h4 data-en="Quarterly <em>retainer</em>" data-ar="عقد <em>ربع‑سنوي</em>">Quarterly <em>retainer</em></h4>
+        <div class="from" data-en="From SAR 60,000 / month" data-ar="ابتداءً من ٦٠,٠٠٠ ر.س. شهرياً">From SAR 60,000 / month</div>
+        <ul>
+          <li data-en="Embedded creative direction" data-ar="إدارة فنية مدمجة">Embedded creative direction</li>
+          <li data-en="Multi-stream work" data-ar="مسارات عمل متعدّدة">Multi-stream work</li>
+          <li data-en="Quarterly reset, no auto-renew" data-ar="إعادة ضبط ربعية، بلا تجديد تلقائي">Quarterly reset, no auto-renew</li>
+          <li data-en="Available 5/quarter total" data-ar="٥ مقاعد متاحة كل ربع">Available 5/quarter total</li>
+        </ul>
+      </div>
+
+      <div class="engage-card reveal">
+        <span class="lab" data-en="03 — Advisory" data-ar="٠٣ — استشارة">03 — Advisory</span>
+        <h4 data-en="Hourly <em>counsel</em>" data-ar="استشارة <em>بالساعة</em>">Hourly <em>counsel</em></h4>
+        <div class="from" data-en="From SAR 2,800 / hour" data-ar="ابتداءً من ٢,٨٠٠ ر.س. للساعة">From SAR 2,800 / hour</div>
+        <ul>
+          <li data-en="Critique &amp; direction sessions" data-ar="جلسات نقد وتوجيه">Critique &amp; direction sessions</li>
+          <li data-en="Pre-engagement diagnostics" data-ar="تشخيص قبل التعاقد">Pre-engagement diagnostics</li>
+          <li data-en="No minimum commitment" data-ar="بلا حدّ أدنى للالتزام">No minimum commitment</li>
+          <li data-en="Booked by the week" data-ar="حجز أسبوعي">Booked by the week</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="shell">
+    <div class="cta-eyebrow eyebrow reveal" data-en="— Now booking 2026" data-ar="— نستقبل حجوزات ٢٠٢٦">— Now booking 2026</div>
+    <h2 class="cta-title reveal" data-en="Worth a <em>conversation</em>?" data-ar="يستحقّ <em>محادثة</em>؟">Worth a <em>conversation</em>?</h2>
+    <div class="cta-actions reveal">
+      <a href="contact.html" class="btn solid">
+        <span data-en="Start one" data-ar="ابدأ المحادثة">Start one</span>
+        <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3 data-en="A studio for the <em>second</em> look." data-ar="استوديو يصنع للنظرة <em>الثانية</em>.">A studio for the <em>second</em> look.</h3>
+        <p data-en="White Rose is an independent creative practice based in Jeddah." data-ar="وايت روز استوديو إبداعي مستقل في جدّة.">White Rose is an independent creative practice based in Jeddah.</p>
+      </div>
+      <div>
+        <h5 data-en="Studio" data-ar="الاستوديو">Studio</h5>
+        <ul>
+          <li><a href="studio.html" data-en="About" data-ar="عنّا">About</a></li>
+          <li><a href="services.html" data-en="Services" data-ar="الخدمات">Services</a></li>
+          <li><a href="work.html" data-en="Work" data-ar="الأعمال">Work</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-en="Contact" data-ar="التواصل">Contact</h5>
+        <ul><li><a href="mailto:hello@whiterose.studio">hello@whiterose.studio</a></li></ul>
+      </div>
+      <div>
+        <h5 data-en="Elsewhere" data-ar="حسابات أخرى">Elsewhere</h5>
+        <ul><li><a href="#">Instagram</a></li><li><a href="#">Behance</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-mega" aria-hidden="true" data-en="White <em>Rose</em>" data-ar="وايت <em>روز</em>">White <em>Rose</em></div>
+    <div class="footer-bottom">
+      <small data-en="© 2026 White Rose Studio." data-ar="© ٢٠٢٦ وايت روز ستوديو.">© 2026 White Rose Studio.</small>
+    </div>
+  </div>
+</footer>
+
+<script src="js/core.js"></script>
+</body>
+</html>

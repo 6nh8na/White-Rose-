@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact — White Rose</title>
+<link rel="stylesheet" href="css/core.css" />
+<link rel="stylesheet" href="css/site.css" />
+<link rel="icon" href="assets/logo.png" type="image/png" />
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 100px;
+    padding: 80px 0 140px;
+    border-top: 1px solid var(--rule);
+  }
+  @media (max-width: 880px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 60px; padding: 50px 0 80px; }
+  }
+
+  /* Side info */
+  .contact-side .row {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .contact-side .row:first-child { border-top: 1px solid var(--rule); }
+  .contact-side .row .lab {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin-bottom: 10px;
+    display: block;
+  }
+  [dir="rtl"] .contact-side .row .lab { font-family: var(--f-arabic); letter-spacing: 0; text-transform: none; font-size: 13px; }
+  .contact-side .row .val {
+    font-family: var(--f-display);
+    font-size: clamp(20px, 2.2vw, 30px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .contact-side .row .val em { font-style: italic; font-weight: 300; }
+  [dir="rtl"] .contact-side .row .val { font-family: var(--f-arabic); font-weight: 500; line-height: 1.4; }
+  .contact-side .row a.val { display: block; transition: color 0.3s var(--ease-out); }
+  .contact-side .row a.val:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 6px; }
+
+  /* Form */
+  .contact-form .form-eyebrow {
+    margin-bottom: 24px;
+    display: block;
+  }
+  .contact-form h2 {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(28px, 4vw, 56px);
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-bottom: 50px;
+  }
+  .contact-form h2 em { font-style: italic; }
+  [dir="rtl"] .contact-form h2 { font-family: var(--f-arabic); font-weight: 400; line-height: 1.15; }
+
+  .form-field {
+    border-bottom: 1px solid var(--rule);
+    padding: 20px 0;
+    position: relative;
+  }
+  .form-field label {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    display: block;
+    margin-bottom: 12px;
+  }
+  [dir="rtl"] .form-field label { font-family: var(--f-arabic); letter-spacing: 0; text-transform: none; font-size: 13px; }
+
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-family: var(--f-body);
+    font-size: 17px;
+    color: var(--fg);
+    outline: none;
+  }
+  .form-field input::placeholder,
+  .form-field textarea::placeholder { color: var(--silver); }
+  .form-field textarea { resize: vertical; min-height: 80px; }
+  [dir="rtl"] .form-field input,
+  [dir="rtl"] .form-field textarea,
+  [dir="rtl"] .form-field select { font-family: var(--f-arabic); font-size: 17px; }
+
+  /* Pill selectors */
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .pill {
+    padding: 9px 16px;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    transition: all 0.3s var(--ease-out);
+    cursor: pointer;
+  }
+  [dir="rtl"] .pill { font-family: var(--f-arabic); letter-spacing: 0; text-transform: none; font-size: 13px; }
+  .pill:hover { border-color: var(--fg); }
+  .pill.selected { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+  .form-actions {
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .form-note { font-size: 13px; color: var(--fg-muted); max-width: 400px; }
+  [dir="rtl"] .form-note { font-size: 14px; }
+</style>
+</head>
+<body class="grain">
+
+<header class="nav">
+  <div class="shell nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><img src="assets/logo.png" alt="" /></span>
+      <span class="brand-text" data-en="White Rose" data-ar="وايت روز">White Rose</span>
+    </a>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html" data-en="Index" data-ar="الرئيسية">Index</a></li>
+        <li><a href="work.html" data-en="Work" data-ar="الأعمال">Work</a></li>
+        <li><a href="services.html" data-en="Services" data-ar="الخدمات">Services</a></li>
+        <li><a href="studio.html" data-en="Studio" data-ar="الاستوديو">Studio</a></li>
+        <li><a href="contact.html" class="active" data-en="Contact" data-ar="التواصل">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle"><span class="a active">EN</span><span class="sep">/</span><span class="b">ع</span></button>
+      <a href="login.html" class="btn" style="padding:10px 18px;font-size:12px;" data-en="Client portal" data-ar="بوابة العميل">Client portal</a>
+      <button class="menu-btn"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <nav>
+    <a href="index.html" data-en="Index" data-ar="الرئيسية">Index</a>
+    <a href="work.html" data-en="Work" data-ar="الأعمال">Work</a>
+    <a href="services.html" data-en="Services" data-ar="الخدمات">Services</a>
+    <a href="studio.html" data-en="Studio" data-ar="الاستوديو">Studio</a>
+    <a href="contact.html" data-en="Contact" data-ar="التواصل">Contact</a>
+  </nav>
+</div>
+
+<section class="page-head">
+  <div class="shell">
+    <div class="crumbs reveal"><span data-en="Index" data-ar="الرئيسية">Index</span><span>/</span><span data-en="Contact" data-ar="التواصل">Contact</span></div>
+    <h1 class="reveal" data-en="Let's begin<br/>with a <em>letter</em>." data-ar="لنبدأ<br/>برسالة.">Let's begin<br/>with a <em>letter</em>.</h1>
+    <p class="lede reveal" data-en="We read every inquiry. Replies go out within five working days. If your project is right for us, the next step is a 45-minute conversation — usually in person if you're in the Gulf, by video otherwise." data-ar="نقرأ كل رسالة. ترسل الردود خلال خمسة أيام عمل. إن كان المشروع مناسباً، فالخطوة التالية محادثة من ٤٥ دقيقة — حضورياً غالباً إن كنت في الخليج، أو عبر الفيديو خلاف ذلك.">
+      We read every inquiry. Replies go out within five working days. If your project is right for us, the next step is a 45-minute conversation — usually in person if you're in the Gulf, by video otherwise.
+    </p>
+  </div>
+</section>
+
+<section class="shell">
+  <div class="contact-grid">
+    <!-- Side info -->
+    <aside class="contact-side reveal">
+      <div class="row">
+        <span class="lab" data-en="General" data-ar="عام">General</span>
+        <a class="val" href="mailto:hello@whiterose.studio">hello@whiterose.studio</a>
+      </div>
+      <div class="row">
+        <span class="lab" data-en="New work" data-ar="أعمال جديدة">New work</span>
+        <a class="val" href="mailto:work@whiterose.studio">work@whiterose.studio</a>
+      </div>
+      <div class="row">
+        <span class="lab" data-en="Press" data-ar="إعلام">Press</span>
+        <a class="val" href="mailto:press@whiterose.studio">press@whiterose.studio</a>
+      </div>
+      <div class="row">
+        <span class="lab" data-en="Careers" data-ar="فرص عمل">Careers</span>
+        <a class="val" href="careers.html" data-en="View open roles →" data-ar="انظر الفرص المتاحة ←">View open roles →</a>
+      </div>
+      <div class="row">
+        <span class="lab" data-en="Studio" data-ar="الاستوديو">Studio</span>
+        <span class="val" data-en="Al Salama district<br/>Jeddah, KSA" data-ar="حي السلامة<br/>جدّة، السعودية">Al Salama district<br/>Jeddah, KSA</span>
+      </div>
+      <div class="row">
+        <span class="lab" data-en="Hours" data-ar="أوقات الدوام">Hours</span>
+        <span class="val" data-en="Sun–Thu<br/>09:00 – 18:00 AST" data-ar="الأحد – الخميس<br/>٩:٠٠ – ١٨:٠٠ بتوقيت السعودية">Sun–Thu<br/>09:00 – 18:00 AST</span>
+      </div>
+    </aside>
+
+    <!-- Form -->
+    <form class="contact-form reveal" onsubmit="submitForm(event)">
+      <span class="form-eyebrow eyebrow" data-en="— Project inquiry" data-ar="— استفسار مشروع">— Project inquiry</span>
+      <h2 data-en="Tell us a little about <em>your</em> project." data-ar="حدّثنا قليلاً عن <em>مشروعك</em>.">Tell us a little about <em>your</em> project.</h2>
+
+      <div class="form-field">
+        <label for="name" data-en="Your name" data-ar="الاسم">Your name</label>
+        <input id="name" type="text" required data-en="First and last" data-ar="الأول والأخير" placeholder="First and last" />
+      </div>
+
+      <div class="form-field">
+        <label for="org" data-en="Company / Project" data-ar="الشركة / المشروع">Company / Project</label>
+        <input id="org" type="text" required data-en="Where you work" data-ar="مكان عملك" placeholder="Where you work" />
+      </div>
+
+      <div class="form-field">
+        <label for="email" data-en="Email" data-ar="البريد الإلكتروني">Email</label>
+        <input id="email" type="email" required placeholder="name@company.com" />
+      </div>
+
+      <div class="form-field">
+        <label data-en="What do you need?" data-ar="ماذا تحتاج؟">What do you need?</label>
+        <div class="pill-group" id="services">
+          <span class="pill" data-v="brand" data-en="Brand identity" data-ar="الهوية البصرية">Brand identity</span>
+          <span class="pill" data-v="graphic" data-en="Graphic design" data-ar="تصميم جرافيكي">Graphic design</span>
+          <span class="pill" data-v="motion" data-en="Motion / film" data-ar="موشن / فيلم">Motion / film</span>
+          <span class="pill" data-v="product" data-en="UI / UX" data-ar="واجهة استخدام">UI / UX</span>
+          <span class="pill" data-v="direction" data-en="Creative direction" data-ar="إدارة فنية">Creative direction</span>
+          <span class="pill" data-v="content" data-en="Content / marketing" data-ar="محتوى / تسويق">Content / marketing</span>
+          <span class="pill" data-v="other" data-en="Other" data-ar="أخرى">Other</span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label data-en="Budget range" data-ar="نطاق الميزانية">Budget range</label>
+        <div class="pill-group" id="budget">
+          <span class="pill" data-v="b1" data-en="Under SAR 80k" data-ar="أقل من ٨٠ ألف ر.س.">Under SAR 80k</span>
+          <span class="pill" data-v="b2" data-en="80k – 200k" data-ar="٨٠–٢٠٠ ألف">80k – 200k</span>
+          <span class="pill" data-v="b3" data-en="200k – 500k" data-ar="٢٠٠–٥٠٠ ألف">200k – 500k</span>
+          <span class="pill" data-v="b4" data-en="500k – 1M" data-ar="٥٠٠ ألف – ١ مليون">500k – 1M</span>
+          <span class="pill" data-v="b5" data-en="1M +" data-ar="١ مليون +">1M +</span>
+          <span class="pill" data-v="b6" data-en="Not sure yet" data-ar="غير محدّد بعد">Not sure yet</span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label data-en="Ideal timeline" data-ar="الجدول المثالي">Ideal timeline</label>
+        <div class="pill-group" id="timeline">
+          <span class="pill" data-v="t1" data-en="ASAP" data-ar="بأقرب وقت">ASAP</span>
+          <span class="pill" data-v="t2" data-en="Within 1 month" data-ar="خلال شهر">Within 1 month</span>
+          <span class="pill" data-v="t3" data-en="1 – 3 months" data-ar="١–٣ أشهر">1 – 3 months</span>
+          <span class="pill" data-v="t4" data-en="3 – 6 months" data-ar="٣–٦ أشهر">3 – 6 months</span>
+          <span class="pill" data-v="t5" data-en="Flexible" data-ar="مرن">Flexible</span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="msg" data-en="A bit more about the project" data-ar="مزيد من التفاصيل عن المشروع">A bit more about the project</label>
+        <textarea id="msg" rows="5" data-en="Anything that helps us understand it. Links welcome." data-ar="أيّ شيء يساعدنا على فهمه. الروابط مرحَّب بها." placeholder="Anything that helps us understand it. Links welcome."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <span class="form-note" data-en="We reply within five working days. Confidential by default." data-ar="نردّ خلال خمسة أيام عمل. السرّية افتراضية.">We reply within five working days. Confidential by default.</span>
+        <button type="submit" class="btn solid">
+          <span data-en="Send inquiry" data-ar="أرسل الاستفسار">Send inquiry</span>
+          <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3 data-en="A studio for the <em>second</em> look." data-ar="استوديو يصنع للنظرة <em>الثانية</em>.">A studio for the <em>second</em> look.</h3>
+        <p data-en="White Rose is an independent creative practice based in Jeddah." data-ar="وايت روز استوديو إبداعي مستقل في جدّة.">White Rose is an independent creative practice based in Jeddah.</p>
+      </div>
+      <div>
+        <h5 data-en="Studio" data-ar="الاستوديو">Studio</h5>
+        <ul>
+          <li><a href="studio.html" data-en="About" data-ar="عنّا">About</a></li>
+          <li><a href="services.html" data-en="Services" data-ar="الخدمات">Services</a></li>
+          <li><a href="work.html" data-en="Work" data-ar="الأعمال">Work</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-en="Contact" data-ar="التواصل">Contact</h5>
+        <ul><li><a href="mailto:hello@whiterose.studio">hello@whiterose.studio</a></li></ul>
+      </div>
+      <div>
+        <h5 data-en="Elsewhere" data-ar="حسابات أخرى">Elsewhere</h5>
+        <ul><li><a href="#">Instagram</a></li><li><a href="#">Behance</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-mega" aria-hidden="true" data-en="White <em>Rose</em>" data-ar="وايت <em>روز</em>">White <em>Rose</em></div>
+    <div class="footer-bottom">
+      <small data-en="© 2026 White Rose Studio." data-ar="© ٢٠٢٦ وايت روز ستوديو.">© 2026 White Rose Studio.</small>
+    </div>
+  </div>
+</footer>
+
+<script src="js/core.js"></script>
+<script>
+  // Pill selection
+  document.querySelectorAll('.pill-group').forEach(group => {
+    const isMulti = group.id === 'services';
+    group.querySelectorAll('.pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        if (isMulti) {
+          pill.classList.toggle('selected');
+        } else {
+          group.querySelectorAll('.pill').forEach(p => p.classList.remove('selected'));
+          pill.classList.add('selected');
+        }
+      });
+    });
+  });
+
+  function submitForm(e) {
+    e.preventDefault();
+    const lang = getLang ? getLang() : 'en';
+    const msg = lang === 'ar' ? 'شكراً. سنردّ خلال خمسة أيام عمل.' : 'Thank you. We will reply within five working days.';
+    e.target.innerHTML = `<div style="text-align:center;padding:80px 20px;"><div style="font-family:var(--f-display);font-size:64px;font-weight:300;line-height:1;margin-bottom:30px;">${lang === 'ar' ? 'تمّ' : 'Sent.'}</div><p style="color:var(--fg-muted);max-width:420px;margin:0 auto;font-size:16px;line-height:1.6;">${msg}</p></div>`;
+  }
+</script>
+</body>
+</html>
